@@ -1,489 +1,184 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Be My Valentine 💕 | Romantic Pink E-Postcard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ဘာတွေမျှော်လင့်နေတာလဲ</title>
   
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts: Noto Sans Myanmar for clean Burmese typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
-    * {
-      font-family: 'Times New Roman', Times, serif !important;
-    }
-
-    body {
-      font-family: 'Times New Roman', Times, serif;
-      overflow-x: hidden;
-    }
-
-    .handwriting {
-      font-family: 'Times New Roman', Times, serif;
-      font-style: italic;
-    }
-
-    .romantic-pink-grid {
-      background-color: #fff0f6;
-      background-image: 
-        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 228, 240, 0.45) 55%, rgba(251, 207, 232, 0.85) 100%),
-        repeating-linear-gradient(45deg, rgba(244, 114, 182, 0.16) 0px, rgba(244, 114, 182, 0.16) 1px, transparent 1px, transparent 28px),
-        repeating-linear-gradient(-45deg, rgba(244, 114, 182, 0.16) 0px, rgba(244, 114, 182, 0.16) 1px, transparent 1px, transparent 28px),
-        linear-gradient(to right, rgba(236, 72, 153, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(236, 72, 153, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px, 20px 20px, 20px 20px;
-    }
-
-    .bg-hearts {
-      position: fixed;
-      top: 0;
-      left: 0;
+    /* Base setup ensuring exact 100dvh full-screen view with no scrollbars */
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .heart-particle {
-      position: absolute;
-      bottom: -10vh;
-      animation: floatUp linear infinite;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #0b0f19;
+      background-image: linear-gradient(145deg, #0b0f19 0%, #111827 50%, #141b2d 100%);
+      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       user-select: none;
-      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.6));
+      -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.7);
-        opacity: 0.9;
+    /* Subtle slow-breathing radial ambient glow in the center */
+    .ambient-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 75vw;
+      height: 75vw;
+      max-width: 720px;
+      max-height: 720px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(99, 102, 241, 0.08) 0%,
+        rgba(56, 189, 248, 0.03) 40%,
+        rgba(11, 15, 25, 0) 70%
+      );
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.65;
       }
       50% {
+        transform: translate(-50%, -50%) scale(1.08);
         opacity: 1;
-        filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.85));
       }
-      100% {
-        transform: translateY(-115vh) rotate(360deg) scale(1.3);
+    }
+
+    /* Burmese text styling with generous line-height so diacritics never clip */
+    .typing-text {
+      font-size: clamp(1.5rem, 4vw, 2.75rem);
+      line-height: 1.8;
+      font-weight: 400;
+      color: #f1f5f9;
+      letter-spacing: 0.01em;
+      text-shadow: 0 4px 24px rgba(148, 163, 184, 0.16), 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Sleek vertical blinking cursor */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #cbd5e1;
+      margin-left: 5px;
+      vertical-align: -0.18em;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(203, 213, 225, 0.45);
+      transition: opacity 0.15s ease;
+    }
+
+    .cursor.blinking {
+      animation: cursorBlink 1.1s ease-in-out infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 45% {
+        opacity: 1;
+      }
+      55%, 100% {
         opacity: 0;
       }
-    }
-
-    .animate-envelope-pop {
-      animation: envelopePopReveal 1.3s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
-    }
-
-    @keyframes envelopePopReveal {
-      0% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0) rotateY(-180deg) rotateZ(-25deg);
-        opacity: 0;
-      }
-      60% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(1.15) rotateY(15deg) rotateZ(6deg);
-        opacity: 1;
-      }
-      80% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.95) rotateY(-5deg) rotateZ(-3deg);
-      }
-      100% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(1) rotateY(0deg) rotateZ(0deg);
-        opacity: 1;
-      }
-    }
-
-    .envelope-hover-float {
-      animation: envelopeFloat 2.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes envelopeFloat {
-      0% { transform: translateY(0px) rotate(-2deg); }
-      100% { transform: translateY(-12px) rotate(2deg); }
-    }
-
-    .animate-bounce-gentle {
-      animation: bounceGentle 1.4s infinite alternate ease-in-out;
-    }
-
-    @keyframes bounceGentle {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-6px) scale(1.04); }
-    }
-
-    .romantic-stationery {
-      background-color: #fff9fb;
-      background-image: 
-        linear-gradient(to right, transparent 34px, rgba(244, 114, 182, 0.35) 34px, rgba(244, 114, 182, 0.35) 36px, transparent 36px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(251, 207, 232, 0.65) 32px);
-      border: 3px solid #f9a8d4;
-      box-shadow: 
-        0 25px 50px -12px rgba(190, 24, 93, 0.28),
-        0 0 0 6px rgba(255, 255, 255, 0.85),
-        inset 0 0 30px rgba(253, 242, 248, 0.9);
-    }
-
-    .jelly-pink-yes {
-      background: linear-gradient(180deg, #ff7eb3 0%, #ff477e 55%, #e11d48 100%);
-      border-radius: 22px;
-      border-top: 2px solid #ffc2d1;
-      border-bottom: 4px solid #9f1239;
-      box-shadow: 
-        0 10px 25px -5px rgba(225, 29, 72, 0.5),
-        inset 0 2px 6px rgba(255, 255, 255, 0.65);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .jelly-pink-yes:hover {
-      background: linear-gradient(180deg, #ff8fab 0%, #ff5c8a 55%, #f43f5e 100%);
-      box-shadow: 
-        0 14px 30px -4px rgba(225, 29, 72, 0.65),
-        inset 0 2px 8px rgba(255, 255, 255, 0.85);
-    }
-    .jelly-pink-yes:active {
-      border-bottom-width: 1px;
-    }
-
-    .glass-pink-no {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 22px;
-      border: 2px solid rgba(244, 114, 182, 0.55);
-      border-bottom: 4px solid rgba(244, 114, 182, 0.75);
-      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.18);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .glass-pink-no:hover {
-      background: rgba(255, 241, 242, 0.92);
-      border-color: #ec4899;
-    }
-
-    .text-glow-pink {
-      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95), 0 0 20px rgba(244, 114, 182, 0.35);
     }
   </style>
 </head>
+<body class="relative flex items-center justify-center w-full h-[100dvh] px-6 cursor-pointer">
+  
+  <!-- Calm radial background aura -->
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-<body class="romantic-pink-grid min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
-
-  <div id="heartsContainer" class="bg-hearts"></div>
-
-  <div class="absolute top-12 left-8 w-44 h-44 bg-pink-300 rounded-full blur-3xl opacity-45 animate-pulse pointer-events-none"></div>
-  <div class="absolute bottom-12 right-8 w-52 h-52 bg-rose-300 rounded-full blur-3xl opacity-45 animate-pulse pointer-events-none"></div>
-
-  <main class="relative z-10 w-full max-w-sm sm:max-w-md p-4 sm:p-6 text-center my-auto">
-
-    <div id="contentBox" class="flex flex-col items-center justify-center min-h-[350px]">
-      
-      <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
-        <img id="gifImage" 
-             src="https://media.tenor.com/dnlemy1CA9EAAAAi/bubu-dudu-sseeyall.gif" 
-             alt="Love Proposal Cute GIF" 
-             class="w-full h-full object-cover">
-      </div>
-
-      <h1 id="questionText" class="text-2xl sm:text-3xl font-bold text-rose-950 mb-7 leading-relaxed min-h-[3.5rem] flex items-center justify-center px-2 text-glow-pink">
-        စိတ်ကောက်ပြေပါတော့နော် ❤️
-      </h1>
-
-      <div id="buttonGroup" class="flex flex-wrap items-center justify-center gap-4 w-full">
-        <!-- Yes Button -->
-        <button id="yesBtn" onclick="handleYesClick()" 
-                class="jelly-pink-yes text-white font-bold py-3.5 px-9 text-lg sm:text-xl flex items-center gap-2 cursor-pointer">
-          <span>Yes</span> 💖
-        </button>
-
-        <button id="noBtn" onclick="handleNoClick()" 
-                class="glass-pink-no text-rose-900 font-bold py-3.5 px-7 text-base sm:text-lg flex items-center gap-1.5 cursor-pointer">
-          <span>No</span> 🥺
-        </button>
-      </div>
-
-    </div>
+  <!-- Centered single line of Burmese text -->
+  <main class="relative z-10 flex items-center justify-center text-center max-w-full">
+    <p class="typing-text whitespace-nowrap" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
+      <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
+    </p>
   </main>
 
-  <div id="envelopeBackdrop" class="fixed inset-0 bg-rose-950/35 backdrop-blur-xs z-30 hidden transition-opacity duration-300"></div>
-
-  <div id="floatingPostcard" 
-       onclick="openApologyLetter()" 
-       class="fixed z-40 hidden cursor-pointer flex flex-col items-center group">
-    
-    <div class="relative envelope-hover-float flex flex-col items-center">
-      <!-- Radiant Pink Glow Behind Envelope -->
-      <div class="absolute inset-0 bg-pink-400/40 rounded-full blur-2xl scale-110 animate-pulse"></div>
-      
-      <div class="relative w-48 h-48 sm:w-56 sm:h-56 filter drop-shadow-[0_18px_30px_rgba(225,29,72,0.4)] transform group-hover:scale-105 transition-transform duration-300">
-        <img src="https://i.ibb.co/hFVV1KZF/hh7786.png" 
-             alt="Floating Envelope" 
-             class="w-full h-full object-contain">
-      </div>
-
-      <div class="relative bg-white/95 backdrop-blur-sm text-rose-900 text-sm sm:text-base font-bold px-6 py-2.5 rounded-full shadow-xl -mt-3 animate-bounce-gentle border-2 border-pink-400 flex items-center justify-center">
-        Tap to Open Your Letter
-      </div>
-    </div>
-  </div>
-
-  <div id="letterModal" class="fixed inset-0 bg-rose-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 overflow-y-auto">
-    
-    <div id="paperLetter" class="romantic-stationery rounded-[28px] w-full max-w-sm sm:max-w-md p-6 sm:p-8 pl-11 sm:pl-12 relative transform scale-90 transition-transform duration-300 my-auto">
-      
-      <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md border-2 border-white flex items-center justify-center whitespace-nowrap">
-        SPECIAL NOTE
-      </div>
-
-      <button onclick="closeApologyLetter()" class="absolute top-3.5 right-3.5 text-pink-600 hover:text-rose-800 text-xl font-bold w-8 h-8 rounded-full bg-pink-100/90 hover:bg-pink-200 flex items-center justify-center transition-colors shadow-sm cursor-pointer">
-        ×
-      </button>
-
-      <div class="inline-flex items-center gap-1.5 border-2 border-dotted border-pink-400 rounded-lg px-2.5 py-1 text-[11px] text-pink-600 font-bold bg-white/90 shadow-sm mb-3 transform -rotate-2">
-        <span>💌 POSTMARKED WITH LOVE</span>
-      </div>
-
-      <div class="text-rose-600 font-bold text-xl sm:text-2xl mb-3 pb-2 border-b-2 border-dashed border-pink-300 flex items-center gap-2">
-        <span>To my special someone...</span> 🌸
-      </div>
-
-      <div class="text-rose-950 text-sm sm:text-[15px] leading-[32px] space-y-2 my-3 font-bold">
-        <p class="first-letter:text-xl first-letter:font-bold first-letter:text-pink-600">
-         <br>ငါတို့ကြားမှာ အလွဲအမှားတွေ၊ စိတ်ကောက်စရာတွေ ရှိခဲ့ရင် အားလုံးအတွက် တကယ်တောင်းပန်ပါတယ်နော်။ မင်းမရှိတဲ့အချိန်တွေမှာ ကိုယ့်ဘဝက ဘယ်လိုမှ မပြည့်စုံဘူးဆိုတာ ပိုပြီးနားလည်လာခဲ့ရတယ်။
-        </p>
-        <p>
-          နောက်ဆိုရင် နားလည်မှုလွဲတာတွေ လျှော့ပြီး မင်းစိတ်ချမ်းသာအောင် အရင်ကထက် ပိုဂရုစိုက်ပေးပါ့မယ်။ ဘယ်လိုအခက်အခဲပဲ ရှိရှိ လက်တွဲမဖြုတ်ဘဲ ထပ်မဝေးကြရအောင်နော်... အရမ်းချစ်တယ် ❤️
-        </p>
-      </div>
-
-      <div class="mt-4 pt-3 border-t border-dashed border-pink-300 flex items-end justify-between">
-        <div class="text-pink-400 text-xl">
-          🌷✨
-        </div>
-        <div class="text-right">
-          <p class="text-rose-700/80 text-xs font-bold">Forever & Always...</p>
-          <p class="text-pink-600 font-bold text-lg sm:text-xl handwriting mt-0.5">
-            With all my love 💕
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-5 text-center">
-        <button onclick="handleFinalAcceptClick()" class="jelly-pink-yes text-white font-bold px-7 py-3 rounded-2xl text-sm sm:text-base w-full sm:w-auto cursor-pointer">
-          လက်ခံပါတယ် ❤️
-        </button>
-      </div>
-
-    </div>
-  </div>
-
   <script>
-    const FORMSPREE_URL = "";
+    (function () {
+      const sentence = "ဘာတွေမျှော်လင့်နေတာလဲ";
+      const outputEl = document.getElementById("typed-output");
+      const cursorEl = document.getElementById("cursor");
 
-    const proposalData = [
-      {
-        question: "တကယ်ကြီး ငြင်းတော့မှာလားဟင်... 🥺",
-        gif: "https://media.tenor.com/3agHGK04Fn8AAAAi/dudusohungrybowl.gif"
-      },
-      {
-        question: "မငြင်းပါနဲ့နော်...  🌸",
-        gif: "https://media.tenor.com/5IRHkK2k-E8AAAAi/dudu.gif"
-      },
-      {
-        question: "စိတ်ဆိုးပြေပါတော့ နော်... ကိုယ်မှားပါတယ် 🥹",
-        gif: "https://media.tenor.com/7lDNjrucw_8AAAAi/sseeyall-bubu-dudu.gif"
-      },
-      {
-        question: "ဒီလောက်တောင် ရက်စက်ရလားကွာ... 💔",
-        gif: "https://media.tenor.com/HpFJPHHQk-kAAAAi/paper-bag-dudu.gif"
-      },
-      {
-        question: "No ခလုတ်ပျောက်သွားပြီ Yes ပဲ နှိပ်တော့ 😤💖",
-        gif: "https://media.tenor.com/TkfrjgGao-gAAAAi/dudu-bubu-dudu-kiss.gif"
+      let typingTimer = null;
+      let startDelayTimer = null;
+
+      /**
+       * Segments Burmese Unicode text into proper grapheme clusters
+       * so combining vowels, medials, and asat marks (e.g., မျှော်, လင့်)
+       * appear intact without broken dotted circles.
+       */
+      function getGraphemeClusters(text) {
+        try {
+          if (typeof Intl !== "undefined" && Intl.Segmenter) {
+            const segmenter = new Intl.Segmenter("my", { granularity: "grapheme" });
+            return Array.from(segmenter.segment(text), (item) => item.segment);
+          }
+        } catch (error) {
+          console.warn("Intl.Segmenter unavailable, using Unicode regex fallback.", error);
+        }
+
+        // Safe fallback regex grouping Myanmar base consonants with dependent signs/virama
+        const myanmarClusterRegex = /[\u1000-\u102A\u103F\u104E](?:[\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D]|\u1039[\u1000-\u102A\u103F])*|./gu;
+        return text.match(myanmarClusterRegex) || Array.from(text);
       }
-    ];
 
-    let currentIndex = 0;
-    let yesScale = 1;
-    let noScale = 1;
-    let noCount = 0;
+      const clusters = getGraphemeClusters(sentence);
 
-    function sendFormspreeData(data) {
-      if (!FORMSPREE_URL) return;
-      fetch(FORMSPREE_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(data)
-      }).catch(err => console.log("Formspree Send Error:", err));
-    }
+      /**
+       * Clears any active timers and runs the typing animation from the beginning.
+       */
+      function startTypingAnimation() {
+        if (typingTimer) clearTimeout(typingTimer);
+        if (startDelayTimer) clearTimeout(startDelayTimer);
 
-    function createHearts() {
-      const heartsContainer = document.getElementById('heartsContainer');
-      const heartIcons = ['💖', '🌸', '💕', '💗', '🌷', '✨', '💓', '🎀'];
+        outputEl.textContent = "";
+        cursorEl.classList.remove("blinking");
+        cursorEl.style.opacity = "1";
 
-      for (let i = 0; i < 12; i++) {
-        const heart = document.createElement('div');
-        heart.classList.add('heart-particle');
-        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-        heart.style.animationDelay = (Math.random() * 5) + 's';
-        heart.style.fontSize = (Math.random() * 1.4 + 1.1) + 'rem';
-        heartsContainer.appendChild(heart);
+        let index = 0;
+
+        function typeNextCluster() {
+          if (index < clusters.length) {
+            outputEl.textContent += clusters[index];
+            index++;
+
+            // Natural human-like typing cadence between 130ms and 165ms
+            const naturalDelay = Math.floor(Math.random() * 36) + 130;
+            typingTimer = setTimeout(typeNextCluster, naturalDelay);
+          } else {
+            // Keep sentence visible and resume gentle cursor blink upon completion
+            cursorEl.classList.add("blinking");
+          }
+        }
+
+        // Brief calm pause before first character types
+        startDelayTimer = setTimeout(typeNextCluster, 400);
       }
-    }
 
-    function handleNoClick() {
-      noCount++;
+      // Start animation on page load
+      window.addEventListener("load", startTypingAnimation);
 
-      const gifImage = document.getElementById('gifImage');
-      const questionText = document.getElementById('questionText');
-      const yesBtn = document.getElementById('yesBtn');
-      const noBtn = document.getElementById('noBtn');
-
-      gifImage.src = proposalData[currentIndex].gif;
-      questionText.innerText = proposalData[currentIndex].question;
-
-      yesScale += 0.22;
-      yesBtn.style.transform = `scale(${yesScale})`;
-
-      noScale = Math.max(0.3, noScale - 0.16);
-      noBtn.style.transform = `scale(${noScale})`;
-
-      if (currentIndex === proposalData.length - 1) {
-        noBtn.style.opacity = '0';
-        noBtn.style.pointerEvents = 'none';
-        setTimeout(() => {
-          noBtn.style.display = 'none';
-        }, 250);
-      } else {
-        currentIndex = (currentIndex + 1) % proposalData.length;
-      }
-    }
-
-    function handleYesClick() {
-      sendFormspreeData({
-        event: "Love Accepted (Yes Clicked)",
-        message: "Yes ခလုပ်ကိုနှိပ်လိုက်ပါပြီ!",
-        totalNoClicks: noCount,
-        time: new Date().toLocaleString()
-      });
-
-      const contentBox = document.getElementById('contentBox');
-
-      confetti({
-        particleCount: 110,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#f43f5e', '#ffffff', '#fbbf24']
-      });
-
-      setTimeout(() => {
-        confetti({
-          particleCount: 55,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff']
-        });
-        confetti({
-          particleCount: 55,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff']
-        });
-      }, 250);
-
-      contentBox.innerHTML = `
-        <div class="flex flex-col items-center">
-          <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
-            <img src="https://media.tenor.com/mKr-KcMW9RcAAAAi/cute-bears.gif" 
-                 alt="Happy Celebration GIF" 
-                 class="w-full h-full object-cover">
-          </div>
-
-          <h2 class="text-2xl sm:text-3xl font-bold text-rose-950 mb-2 leading-snug text-glow-pink">
-            Yayyy! စိတ်ကောက်ပြေပြီဆို အာဘွားယူ..! 🥰💖
-          </h2>
-
-          <p class="text-base sm:text-lg text-rose-900 font-bold mb-6 text-glow-pink">
-            နောက်ဒီလိုတွေမဖြစ်အောင်နေကြမယ်နော် ✨
-          </p>
-
-          <!-- Epostcard Trigger Button -->
-          <button onclick="triggerFloatingPostcard()" 
-                  class="jelly-pink-yes text-white font-bold py-3.5 px-8 text-base sm:text-lg flex items-center justify-center cursor-pointer animate-bounce">
-            Love Letter for you
-          </button>
-        </div>
-      `;
-    }
-
-    function triggerFloatingPostcard() {
-      const floatingEnv = document.getElementById('floatingPostcard');
-      const backdrop = document.getElementById('envelopeBackdrop');
-
-      backdrop.classList.remove('hidden');
-      floatingEnv.classList.remove('hidden');
-      floatingEnv.classList.add('animate-envelope-pop');
-
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.5 },
-        colors: ['#ff477e', '#fbcfe8', '#ffffff', '#fbbf24']
-      });
-    }
-
-    function openApologyLetter() {
-      const modal = document.getElementById('letterModal');
-      const paper = document.getElementById('paperLetter');
-      const floatingEnv = document.getElementById('floatingPostcard');
-      const backdrop = document.getElementById('envelopeBackdrop');
-
-      floatingEnv.classList.add('hidden');
-      backdrop.classList.add('hidden');
-
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      paper.classList.remove('scale-90');
-      paper.classList.add('scale-100');
-
-      confetti({
-        particleCount: 75,
-        spread: 70,
-        origin: { y: 0.5 },
-        colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff', '#fbbf24']
-      });
-    }
-
-    function closeApologyLetter() {
-      const modal = document.getElementById('letterModal');
-      const paper = document.getElementById('paperLetter');
-
-      paper.classList.remove('scale-100');
-      paper.classList.add('scale-90');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-    }
-
-    function handleFinalAcceptClick() {
-      sendFormspreeData({
-        event: "Final Acceptance Confirmed",
-        message: "'လက်ခံပါတယ်' ဆိုတဲ့ ခလုတ်ကို နှိပ်လိုက်ပါပြီ!",
-        time: new Date().toLocaleString()
-      });
-
-      closeApologyLetter();
-    }
-
-    window.onload = function() {
-      createHearts();
-    };
+      // Replay animation smoothly when clicking or tapping anywhere on the screen
+      document.body.addEventListener("click", startTypingAnimation);
+    })();
   </script>
 </body>
 </html>
