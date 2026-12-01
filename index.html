@@ -1,552 +1,489 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday - Floating Wish Card</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: radial-gradient(circle at center, #2e1065, #0f0728, #05020d);
-            overflow: hidden;
-            height: 100vh;
-            touch-action: manipulation;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine 💕 | Romantic Pink E-Postcard</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-        .font-cursive {
-            font-family: 'Great Vibes', cursive;
-        }
+  <style>
+    * {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
 
-        .font-serif-custom {
-            font-family: 'Playfair Display', serif;
-        }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      overflow-x: hidden;
+    }
 
-        /* Smooth falling animation stopping right in the center */
-        @keyframes floatDownToCenter {
-            0% {
-                transform: translate(-50%, -100vh) rotate(-12deg);
-                opacity: 0;
-            }
-            20% {
-                opacity: 1;
-            }
-            35% {
-                transform: translate(-35%, -15vh) rotate(8deg);
-            }
-            65% {
-                transform: translate(-60%, 10vh) rotate(-6deg);
-            }
-            85% {
-                transform: translate(-45%, 22vh) rotate(4deg);
-            }
-            100% {
-                transform: translate(-50%, 25vh) rotate(-2deg);
-            }
-        }
+    .handwriting {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+    }
 
-        /* Gentle floating/swaying while staying in the screen center */
-        @keyframes centerSwaying {
-            0%, 100% {
-                transform: translate(-50%, 25vh) rotate(-2deg) scale(1);
-            }
-            50% {
-                transform: translate(-50%, 21vh) rotate(2deg) scale(1.03);
-            }
-        }
+    .romantic-pink-grid {
+      background-color: #fff0f6;
+      background-image: 
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 228, 240, 0.45) 55%, rgba(251, 207, 232, 0.85) 100%),
+        repeating-linear-gradient(45deg, rgba(244, 114, 182, 0.16) 0px, rgba(244, 114, 182, 0.16) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(-45deg, rgba(244, 114, 182, 0.16) 0px, rgba(244, 114, 182, 0.16) 1px, transparent 1px, transparent 28px),
+        linear-gradient(to right, rgba(236, 72, 153, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 72, 153, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px, 20px 20px, 20px 20px;
+    }
 
-        /* Pure free image styling - No frame, borders, or shadows */
-        .free-floating-image {
-            position: absolute;
-            top: 25%;
-            left: 50%;
-            animation: floatDownToCenter 6s cubic-bezier(0.25, 1, 0.5, 1) forwards,
-                       centerSwaying 4s ease-in-out infinite 6s;
-            cursor: pointer;
-            transition: filter 0.3s ease;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
+    .bg-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-        .free-floating-image img {
-            border: none !important;
-            outline: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }
+    .heart-particle {
+      position: absolute;
+      bottom: -10vh;
+      animation: floatUp linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.6));
+    }
 
-        .free-floating-image:hover img {
-            filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.7));
-        }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0.9;
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.85));
+      }
+      100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+      }
+    }
 
-        /* Click prompt badge animation */
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.8; transform: scale(0.95); }
-            50% { opacity: 1; transform: scale(1.05); }
-        }
+    .animate-envelope-pop {
+      animation: envelopePopReveal 1.3s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
 
-        .click-hint {
-            animation: pulseGlow 1.8s infinite;
-        }
+    @keyframes envelopePopReveal {
+      0% {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0) rotateY(-180deg) rotateZ(-25deg);
+        opacity: 0;
+      }
+      60% {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1.15) rotateY(15deg) rotateZ(6deg);
+        opacity: 1;
+      }
+      80% {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95) rotateY(-5deg) rotateZ(-3deg);
+      }
+      100% {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1) rotateY(0deg) rotateZ(0deg);
+        opacity: 1;
+      }
+    }
 
-        /* --- RED GINGHAM & VINTAGE PAPER CARD STYLES --- */
-        .gingham-bg {
-            background-color: #f7f3e9;
-            background-image: 
-                linear-gradient(90deg, rgba(185, 28, 28, 0.5) 50%, transparent 50%),
-                linear-gradient(rgba(185, 28, 28, 0.5) 50%, transparent 50%);
-            background-size: 24px 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-        }
+    .envelope-hover-float {
+      animation: envelopeFloat 2.4s ease-in-out infinite alternate;
+    }
 
-        .vintage-note-paper {
-            background: #f4efd8;
-            background-image: 
-                radial-gradient(rgba(0,0,0,0.04) 1px, transparent 0),
-                linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
-            background-size: 15px 15px, 100% 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-            transform: rotate(-1.5deg);
-            max-height: 70vh;
-            overflow-y: auto;
-        }
+    @keyframes envelopeFloat {
+      0% { transform: translateY(0px) rotate(-2deg); }
+      100% { transform: translateY(-12px) rotate(2deg); }
+    }
 
-        /* Custom Scrollbar for Vintage Note Paper */
-        .vintage-note-paper::-webkit-scrollbar {
-            width: 6px;
-        }
-        .vintage-note-paper::-webkit-scrollbar-track {
-            background: rgba(180, 160, 120, 0.2);
-            border-radius: 4px;
-        }
-        .vintage-note-paper::-webkit-scrollbar-thumb {
-            background: rgba(136, 19, 19, 0.4);
-            border-radius: 4px;
-        }
-        .vintage-note-paper::-webkit-scrollbar-thumb:hover {
-            background: rgba(136, 19, 19, 0.7);
-        }
+    .animate-bounce-gentle {
+      animation: bounceGentle 1.4s infinite alternate ease-in-out;
+    }
 
-        .paperclip {
-            position: absolute;
-            top: 10px;
-            right: 24px;
-            width: 14px;
-            height: 42px;
-            border: 2px solid #55555d;
-            border-radius: 10px;
-            box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            z-index: 30;
-            pointer-events: none;
-        }
-        .paperclip::after {
-            content: '';
-            position: absolute;
-            top: 6px;
-            left: 2px;
-            width: 6px;
-            height: 26px;
-            border: 2px solid #55555d;
-            border-radius: 6px;
-        }
+    @keyframes bounceGentle {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-6px) scale(1.04); }
+    }
 
-        /* Stamp Photo Style at the bottom layout */
-        .stamp-photo {
-            background: #fff;
-            padding: 3px;
-            border: 1px dashed #a8a29e;
-            box-shadow: 2px 3px 6px rgba(0,0,0,0.25);
-            transform: rotate(4deg);
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            opacity: 0;
-            pointer-events: none;
-        }
+    .romantic-stationery {
+      background-color: #fff9fb;
+      background-image: 
+        linear-gradient(to right, transparent 34px, rgba(244, 114, 182, 0.35) 34px, rgba(244, 114, 182, 0.35) 36px, transparent 36px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(251, 207, 232, 0.65) 32px);
+      border: 3px solid #f9a8d4;
+      box-shadow: 
+        0 25px 50px -12px rgba(190, 24, 93, 0.28),
+        0 0 0 6px rgba(255, 255, 255, 0.85),
+        inset 0 0 30px rgba(253, 242, 248, 0.9);
+    }
 
-        .stamp-photo.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
+    .jelly-pink-yes {
+      background: linear-gradient(180deg, #ff7eb3 0%, #ff477e 55%, #e11d48 100%);
+      border-radius: 22px;
+      border-top: 2px solid #ffc2d1;
+      border-bottom: 4px solid #9f1239;
+      box-shadow: 
+        0 10px 25px -5px rgba(225, 29, 72, 0.5),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .jelly-pink-yes:hover {
+      background: linear-gradient(180deg, #ff8fab 0%, #ff5c8a 55%, #f43f5e 100%);
+      box-shadow: 
+        0 14px 30px -4px rgba(225, 29, 72, 0.65),
+        inset 0 2px 8px rgba(255, 255, 255, 0.85);
+    }
+    .jelly-pink-yes:active {
+      border-bottom-width: 1px;
+    }
 
-        .stamp-photo:hover {
-            transform: rotate(0deg) scale(1.1);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.35);
-        }
+    .glass-pink-no {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 22px;
+      border: 2px solid rgba(244, 114, 182, 0.55);
+      border-bottom: 4px solid rgba(244, 114, 182, 0.75);
+      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.18);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .glass-pink-no:hover {
+      background: rgba(255, 241, 242, 0.92);
+      border-color: #ec4899;
+    }
 
-        /* Mini CD Disc Styling at Top Left */
-        .mini-cd {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #1e293b 18%, #475569 20%, #94a3b8 22%, #cbd5e1 35%, #0f172a 38%, #334155 70%);
-            border: 2px solid #e2e8f0;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            position: absolute;
-            top: 12px;
-            left: 14px;
-            z-index: 30;
-        }
-
-        .mini-cd::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 10px;
-            height: 10px;
-            background: #f4efd8;
-            border-radius: 50%;
-            border: 1px solid #64748b;
-        }
-
-        /* Continuous Rotating Animation for CD */
-        @keyframes spinCD {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .cd-spinning {
-            animation: spinCD 2.5s linear infinite;
-            box-shadow: 0 0 12px rgba(236, 72, 153, 0.8);
-        }
-
-        /* Typing cursor effect */
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 0.7s infinite;
-            color: #991b1b;
-            font-weight: bold;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* Background Sparkles Particle Animation */
-        .sparkle {
-            position: absolute;
-            background: radial-gradient(circle, #fff 10%, rgba(255,215,0,0.8) 60%, transparent 100%);
-            border-radius: 50%;
-            pointer-events: none;
-            animation: floatUp var(--duration) linear infinite;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(105vh) scale(0) rotate(0deg);
-                opacity: 0;
-            }
-            20% {
-                opacity: 0.8;
-            }
-            80% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(-10vh) scale(1.2) rotate(360deg);
-                opacity: 0;
-            }
-        }
-    </style>
+    .text-glow-pink {
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95), 0 0 20px rgba(244, 114, 182, 0.35);
+    }
+  </style>
 </head>
-<body class="relative flex items-center justify-center min-h-screen select-none overflow-hidden">
 
-    <!-- Audio Element (Birthday Song URL) -->
-    <audio id="bgMusic" loop src="https://www.image2url.com/r2/default/audio/1789288232634-9a89e91e-e43f-4d68-b101-bf9b607f0f76.m4a"></audio>
+<body class="romantic-pink-grid min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
 
-    <!-- Start Screen (Initial Bouquet GIF & Hint) -->
-    <div id="startScreen" class="absolute inset-0 z-40 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-700" onclick="startExperience()">
-        <h1 class="text-amber-200 text-lg md:text-xl font-bold tracking-wide drop-shadow-md mb-6 click-hint text-center px-4">
-            ✨ Click the bouquet ✨
-        </h1>
-        <img src="https://cdn.pixabay.com/animation/2026/03/15/04/38/04-38-14-772_512.gif" 
-             alt="Bouquet" 
-             class="w-48 sm:w-56 h-auto object-contain hover:scale-105 transition-transform duration-300">
+  <div id="heartsContainer" class="bg-hearts"></div>
+
+  <div class="absolute top-12 left-8 w-44 h-44 bg-pink-300 rounded-full blur-3xl opacity-45 animate-pulse pointer-events-none"></div>
+  <div class="absolute bottom-12 right-8 w-52 h-52 bg-rose-300 rounded-full blur-3xl opacity-45 animate-pulse pointer-events-none"></div>
+
+  <main class="relative z-10 w-full max-w-sm sm:max-w-md p-4 sm:p-6 text-center my-auto">
+
+    <div id="contentBox" class="flex flex-col items-center justify-center min-h-[350px]">
+      
+      <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
+        <img id="gifImage" 
+             src="https://media.tenor.com/dnlemy1CA9EAAAAi/bubu-dudu-sseeyall.gif" 
+             alt="Love Proposal Cute GIF" 
+             class="w-full h-full object-cover">
+      </div>
+
+      <h1 id="questionText" class="text-2xl sm:text-3xl font-bold text-rose-950 mb-7 leading-relaxed min-h-[3.5rem] flex items-center justify-center px-2 text-glow-pink">
+        စိတ်ကောက်ပြေပါတော့နော် ❤️
+      </h1>
+
+      <div id="buttonGroup" class="flex flex-wrap items-center justify-center gap-4 w-full">
+        <!-- Yes Button -->
+        <button id="yesBtn" onclick="handleYesClick()" 
+                class="jelly-pink-yes text-white font-bold py-3.5 px-9 text-lg sm:text-xl flex items-center gap-2 cursor-pointer">
+          <span>Yes</span> 💖
+        </button>
+
+        <button id="noBtn" onclick="handleNoClick()" 
+                class="glass-pink-no text-rose-900 font-bold py-3.5 px-7 text-base sm:text-lg flex items-center gap-1.5 cursor-pointer">
+          <span>No</span> 🥺
+        </button>
+      </div>
+
     </div>
+  </main>
 
-    <!-- Main Content Container (Hidden Initially) -->
-    <div id="mainContent" class="hidden w-full h-full">
-        <!-- Background Floating Sparkles -->
-        <div id="sparkle-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+  <div id="envelopeBackdrop" class="fixed inset-0 bg-rose-950/35 backdrop-blur-xs z-30 hidden transition-opacity duration-300"></div>
 
-        <!-- Soft Background Ambient Glow -->
-        <div class="absolute w-80 h-80 bg-pink-600/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none -top-10 -left-10"></div>
+  <div id="floatingPostcard" 
+       onclick="openApologyLetter()" 
+       class="fixed z-40 hidden cursor-pointer flex flex-col items-center group">
+    
+    <div class="relative envelope-hover-float flex flex-col items-center">
+      <!-- Radiant Pink Glow Behind Envelope -->
+      <div class="absolute inset-0 bg-pink-400/40 rounded-full blur-2xl scale-110 animate-pulse"></div>
+      
+      <div class="relative w-48 h-48 sm:w-56 sm:h-56 filter drop-shadow-[0_18px_30px_rgba(225,29,72,0.4)] transform group-hover:scale-105 transition-transform duration-300">
+        <img src="https://i.ibb.co/hFVV1KZF/hh7786.png" 
+             alt="Floating Envelope" 
+             class="w-full h-full object-contain">
+      </div>
 
-        <!-- Instructions Banner -->
-        <div class="absolute top-8 text-center z-10 px-4 w-full">
-            <h1 class="text-amber-200 text-base md:text-lg font-bold tracking-wide drop-shadow-md">
-                ✨ Tap The Envelope ✨
-            </h1>
-            <p class="text-xs text-purple-300/80 mt-1">Tap the floating photo to open birthday wish</p>
-        </div>
-
-        <!-- Floating Image -->
-        <div id="fallingCard" class="free-floating-image z-20 flex flex-col items-center justify-center" onclick="openWishCard()">
-            <img src="https://user34427.na.imgto.link/public/20260921/1000021860.avif" 
-                 alt="Birthday Special" 
-                 class="w-40 sm:w-48 h-auto object-contain pointer-events-auto rounded-lg"
-                 onerror="this.src='https://i.pinimg.com/1200x/9f/57/51/9f5751b776d9c272fb8feff8058e932a.jpg'">
-            
-            <span class="click-hint mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/90 text-slate-900 font-bold text-xs tracking-wider shadow-lg border border-amber-200">
-                <svg class="w-3.5 h-3.5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
-                Click Me ✨
-            </span>
-        </div>
+      <div class="relative bg-white/95 backdrop-blur-sm text-rose-900 text-sm sm:text-base font-bold px-6 py-2.5 rounded-full shadow-xl -mt-3 animate-bounce-gentle border-2 border-pink-400 flex items-center justify-center">
+        Tap to Open Your Letter
+      </div>
     </div>
+  </div>
 
-    <!-- Red Gingham Picnic Background Wish Modal Paper Card -->
-    <div id="wishModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-500" onclick="closeWishCardOnBg(event)">
-        
-        <!-- Outer Gingham Picnic Card Background -->
-        <div class="gingham-bg relative w-full max-w-md rounded-2xl p-4 sm:p-6 transform scale-90 transition-transform duration-500 overflow-hidden border-2 border-red-200/40" id="modalCard">
-            
-            <!-- Top Left Torn Heart Craft Paper -->
-            <div class="absolute -top-1 -left-2 w-16 h-16 bg-amber-200/80 rounded-full flex items-center justify-center transform -rotate-12 shadow-md border border-amber-300/60 z-20">
-                <span class="text-xl">🤎</span>
-            </div>
+  <div id="letterModal" class="fixed inset-0 bg-rose-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 overflow-y-auto">
+    
+    <div id="paperLetter" class="romantic-stationery rounded-[28px] w-full max-w-sm sm:max-w-md p-6 sm:p-8 pl-11 sm:pl-12 relative transform scale-90 transition-transform duration-300 my-auto">
+      
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md border-2 border-white flex items-center justify-center whitespace-nowrap">
+        SPECIAL NOTE
+      </div>
 
-            <!-- Inner Vintage Cream Note Paper (With Scroll Support) -->
-            <div class="vintage-note-paper relative p-6 sm:p-7 rounded-md my-2 z-10 border border-stone-300 pb-16">
-                
-                <!-- Top Left Mini Spinning CD Disc -->
-                <div id="cdDisc" class="mini-cd" onclick="toggleMusic(event)" title="Click to play/pause music"></div>
+      <button onclick="closeApologyLetter()" class="absolute top-3.5 right-3.5 text-pink-600 hover:text-rose-800 text-xl font-bold w-8 h-8 rounded-full bg-pink-100/90 hover:bg-pink-200 flex items-center justify-center transition-colors shadow-sm cursor-pointer">
+        ×
+      </button>
 
-                <!-- Metallic Paperclip Element -->
-                <div class="paperclip"></div>
+      <div class="inline-flex items-center gap-1.5 border-2 border-dotted border-pink-400 rounded-lg px-2.5 py-1 text-[11px] text-pink-600 font-bold bg-white/90 shadow-sm mb-3 transform -rotate-2">
+        <span>💌 POSTMARKED WITH LOVE</span>
+      </div>
 
-                <!-- Top Decorative Header -->
-                <div class="text-center mb-4 pt-3">
-                    <span class="text-3xl sm:text-4xl text-amber-900 font-serif-custom block"> Happy Birthday </span>
-                    <div class="w-20 h-0.5 bg-amber-800/40 mx-auto mt-2"></div>
-                </div>
+      <div class="text-rose-600 font-bold text-xl sm:text-2xl mb-3 pb-2 border-b-2 border-dashed border-pink-300 flex items-center gap-2">
+        <span>To my special someone...</span> 🌸
+      </div>
 
-                <!-- Short & Sweet English Birthday Message with Typing Effect -->
-                <div class="space-y-3 text-center leading-relaxed text-stone-800 my-4 min-h-[130px]">
-                    <p id="typeTitle" class="text-lg sm:text-xl font-bold text-rose-800 drop-shadow-sm min-h-[28px]"></p>
-                    
-                    <p id="typeBody1" class="text-sm sm:text-base text-stone-700 font-medium px-2 min-h-[48px]"></p>
+      <div class="text-rose-950 text-sm sm:text-[15px] leading-[32px] space-y-2 my-3 font-bold">
+        <p class="first-letter:text-xl first-letter:font-bold first-letter:text-pink-600">
+         <br>ငါတို့ကြားမှာ အလွဲအမှားတွေ၊ စိတ်ကောက်စရာတွေ ရှိခဲ့ရင် အားလုံးအတွက် တကယ်တောင်းပန်ပါတယ်နော်။ မင်းမရှိတဲ့အချိန်တွေမှာ ကိုယ့်ဘဝက ဘယ်လိုမှ မပြည့်စုံဘူးဆိုတာ ပိုပြီးနားလည်လာခဲ့ရတယ်။
+        </p>
+        <p>
+          နောက်ဆိုရင် နားလည်မှုလွဲတာတွေ လျှော့ပြီး မင်းစိတ်ချမ်းသာအောင် အရင်ကထက် ပိုဂရုစိုက်ပေးပါ့မယ်။ ဘယ်လိုအခက်အခဲပဲ ရှိရှိ လက်တွဲမဖြုတ်ဘဲ ထပ်မဝေးကြရအောင်နော်... အရမ်းချစ်တယ် ❤️
+        </p>
+      </div>
 
-                    <p id="typeBody2" class="text-xs sm:text-sm text-stone-600 italic pt-1 min-h-[36px]"></p>
-                </div>
-
-                <!-- Decorative Footer -->
-                <div id="cardFooter" class="mt-4 pt-3 border-t border-amber-900/10 flex items-center justify-between text-xs text-stone-600 opacity-0 transition-opacity duration-500">
-                    <span class="font-cursive text-base text-amber-900">With All My Love ❤️</span>
-                    <span>✨ Forever Yours ✨</span>
-                </div>
-
-                <!-- Bottom Footer Area: "playing music" and "Stamp Photo" together at the very bottom -->
-                <div class="mt-4 pt-3 border-t border-amber-900/10 flex items-center justify-between">
-                    <!-- Floating Music Status Badge -->
-                    <div id="musicStatus" class="hidden flex items-center gap-1.5 px-2.5 py-1 bg-rose-100/90 text-rose-800 rounded-full text-[10px] font-semibold border border-rose-200 shadow-sm">
-                        <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-                        <span>playing music 🎵</span>
-                    </div>
-
-                    <!-- Stamp Photo (Appears at the bottom right next to/with playing music section) -->
-                    <div id="stampPhoto" class="stamp-photo ml-auto" onclick="openPhotoModal(event)" title="Click to view full photo">
-                        <img src="https://i.pinimg.com/736x/a3/34/a9/a334a9bb980abd30fa921e6453e9d6bb.jpg" 
-                             alt="Stamp Preview" 
-                             class="w-10 h-12 object-cover rounded-sm"
-                             onerror="this.src='https://i.pinimg.com/1200x/9f/57/51/9f5751b776d9c272fb8feff8058e932a.jpg'">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Right Torn Heart Craft Paper -->
-            <div class="absolute -bottom-2 -right-2 w-16 h-16 bg-amber-200/80 rounded-full flex items-center justify-center transform rotate-12 shadow-md border border-amber-300/60 z-20">
-                <span class="text-xl">🤎</span>
-            </div>
-
-            <!-- Close Button -->
-            <button onclick="closeWishCard()" class="absolute top-2 right-2 z-30 bg-rose-600 text-white rounded-full p-1.5 shadow-lg hover:bg-rose-700 transition-colors focus:outline-none">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
+      <div class="mt-4 pt-3 border-t border-dashed border-pink-300 flex items-end justify-between">
+        <div class="text-pink-400 text-xl">
+          🌷✨
         </div>
-    </div>
-
-    <!-- Full Photo Modal Container -->
-    <div id="photoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-lg opacity-0 pointer-events-none transition-opacity duration-300" onclick="closePhotoModal()">
-        <div class="relative max-w-sm sm:max-w-md w-full bg-white p-3 rounded-xl shadow-2xl transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
-            <img src="https://i.pinimg.com/736x/a3/34/a9/a334a9bb980abd30fa921e6453e9d6bb.jpg" 
-                 alt="Full Photo" 
-                 class="w-full h-auto rounded-lg max-h-[80vh] object-contain mx-auto"
-                 onerror="this.src='https://i.pinimg.com/1200x/9f/57/51/9f5751b776d9c272fb8feff8058e932a.jpg'">
-            
-            <button onclick="closePhotoModal()" class="absolute -top-3 -right-3 bg-rose-600 text-white rounded-full p-2 shadow-lg hover:bg-rose-700 transition-colors focus:outline-none">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
+        <div class="text-right">
+          <p class="text-rose-700/80 text-xs font-bold">Forever & Always...</p>
+          <p class="text-pink-600 font-bold text-lg sm:text-xl handwriting mt-0.5">
+            With all my love 💕
+          </p>
         </div>
+      </div>
+
+      <div class="mt-5 text-center">
+        <button onclick="handleFinalAcceptClick()" class="jelly-pink-yes text-white font-bold px-7 py-3 rounded-2xl text-sm sm:text-base w-full sm:w-auto cursor-pointer">
+          လက်ခံပါတယ် ❤️
+        </button>
+      </div>
+
     </div>
+  </div>
 
-    <script>
-        const titleText = "🎂 Happy Birthday, Babe! 🎂";
-        const body1Text = "Wishing you a day filled with love, joy, and endless laughter. Thank you for being my constant source of happiness! 💖";
-        const body2Text = "May all your dreams come true. Take good care of yourself always! ✨";
+  <script>
+    const FORMSPREE_URL = "";
 
-        let isTyping = false;
-        let typingTimeout;
-        let isPlaying = false;
+    const proposalData = [
+      {
+        question: "တကယ်ကြီး ငြင်းတော့မှာလားဟင်... 🥺",
+        gif: "https://media.tenor.com/3agHGK04Fn8AAAAi/dudusohungrybowl.gif"
+      },
+      {
+        question: "မငြင်းပါနဲ့နော်...  🌸",
+        gif: "https://media.tenor.com/5IRHkK2k-E8AAAAi/dudu.gif"
+      },
+      {
+        question: "စိတ်ဆိုးပြေပါတော့ နော်... ကိုယ်မှားပါတယ် 🥹",
+        gif: "https://media.tenor.com/7lDNjrucw_8AAAAi/sseeyall-bubu-dudu.gif"
+      },
+      {
+        question: "ဒီလောက်တောင် ရက်စက်ရလားကွာ... 💔",
+        gif: "https://media.tenor.com/HpFJPHHQk-kAAAAi/paper-bag-dudu.gif"
+      },
+      {
+        question: "No ခလုတ်ပျောက်သွားပြီ Yes ပဲ နှိပ်တော့ 😤💖",
+        gif: "https://media.tenor.com/TkfrjgGao-gAAAAi/dudu-bubu-dudu-kiss.gif"
+      }
+    ];
 
-        function startExperience() {
-            const startScreen = document.getElementById('startScreen');
-            const mainContent = document.getElementById('mainContent');
+    let currentIndex = 0;
+    let yesScale = 1;
+    let noScale = 1;
+    let noCount = 0;
 
-            startScreen.classList.add('opacity-0');
-            setTimeout(() => {
-                startScreen.style.display = 'none';
-                mainContent.classList.remove('hidden');
-                createSparkles();
-            }, 700);
-        }
+    function sendFormspreeData(data) {
+      if (!FORMSPREE_URL) return;
+      fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(data)
+      }).catch(err => console.log("Formspree Send Error:", err));
+    }
 
-        function createSparkles() {
-            const container = document.getElementById('sparkle-container');
-            if (!container) return;
-            const sparkleCount = 35;
+    function createHearts() {
+      const heartsContainer = document.getElementById('heartsContainer');
+      const heartIcons = ['💖', '🌸', '💕', '💗', '🌷', '✨', '💓', '🎀'];
 
-            for (let i = 0; i < sparkleCount; i++) {
-                const sparkle = document.createElement('div');
-                sparkle.classList.add('sparkle');
-                
-                const size = Math.random() * 6 + 3;
-                const left = Math.random() * 100;
-                const duration = Math.random() * 6 + 6;
-                const delay = Math.random() * 5;
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-particle');
+        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        heart.style.animationDelay = (Math.random() * 5) + 's';
+        heart.style.fontSize = (Math.random() * 1.4 + 1.1) + 'rem';
+        heartsContainer.appendChild(heart);
+      }
+    }
 
-                sparkle.style.width = `${size}px`;
-                sparkle.style.height = `${size}px`;
-                sparkle.style.left = `${left}%`;
-                sparkle.style.setProperty('--duration', `${duration}s`);
-                sparkle.style.animationDelay = `${delay}s`;
+    function handleNoClick() {
+      noCount++;
 
-                container.appendChild(sparkle);
-            }
-        }
+      const gifImage = document.getElementById('gifImage');
+      const questionText = document.getElementById('questionText');
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
 
-        function openWishCard() {
-            const modal = document.getElementById('wishModal');
-            const modalCard = document.getElementById('modalCard');
+      gifImage.src = proposalData[currentIndex].gif;
+      questionText.innerText = proposalData[currentIndex].question;
 
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modal.classList.add('opacity-100', 'pointer-events-auto');
-            
-            modalCard.classList.remove('scale-90');
-            modalCard.classList.add('scale-100');
+      yesScale += 0.22;
+      yesBtn.style.transform = `scale(${yesScale})`;
 
-            // Reset text elements & hide stamp photo initially
-            document.getElementById('typeTitle').textContent = '';
-            document.getElementById('typeBody1').textContent = '';
-            document.getElementById('typeBody2').textContent = '';
-            document.getElementById('cardFooter').classList.add('opacity-0');
-            document.getElementById('stampPhoto').classList.remove('show');
+      noScale = Math.max(0.3, noScale - 0.16);
+      noBtn.style.transform = `scale(${noScale})`;
 
-            // Start Typewriter Animation
-            setTimeout(startTypingEffect, 300);
-        }
+      if (currentIndex === proposalData.length - 1) {
+        noBtn.style.opacity = '0';
+        noBtn.style.pointerEvents = 'none';
+        setTimeout(() => {
+          noBtn.style.display = 'none';
+        }, 250);
+      } else {
+        currentIndex = (currentIndex + 1) % proposalData.length;
+      }
+    }
 
-        function startTypingEffect() {
-            isTyping = true;
-            typeSentence('typeTitle', titleText, 40, () => {
-                typeSentence('typeBody1', body1Text, 30, () => {
-                    typeSentence('typeBody2', body2Text, 30, () => {
-                        document.getElementById('cardFooter').classList.remove('opacity-0');
-                        // Show stamp photo once typing and footer are fully complete
-                        document.getElementById('stampPhoto').classList.add('show');
-                        isTyping = false;
-                    });
-                });
-            });
-        }
+    function handleYesClick() {
+      sendFormspreeData({
+        event: "Love Accepted (Yes Clicked)",
+        message: "Yes ခလုပ်ကိုနှိပ်လိုက်ပါပြီ!",
+        totalNoClicks: noCount,
+        time: new Date().toLocaleString()
+      });
 
-        function typeSentence(elementId, text, speed, callback) {
-            const el = document.getElementById(elementId);
-            el.classList.add('typing-cursor');
-            let i = 0;
+      const contentBox = document.getElementById('contentBox');
 
-            function typeChar() {
-                if (i < text.length) {
-                    el.textContent += text.charAt(i);
-                    i++;
-                    
-                    // Auto scroll to bottom while typing long text
-                    const paper = document.querySelector('.vintage-note-paper');
-                    if (paper) paper.scrollTop = paper.scrollHeight;
+      confetti({
+        particleCount: 110,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#f43f5e', '#ffffff', '#fbbf24']
+      });
 
-                    typingTimeout = setTimeout(typeChar, speed);
-                } else {
-                    el.classList.remove('typing-cursor');
-                    if (callback) callback();
-                }
-            }
-            typeChar();
-        }
+      setTimeout(() => {
+        confetti({
+          particleCount: 55,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff']
+        });
+        confetti({
+          particleCount: 55,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff']
+        });
+      }, 250);
 
-        function closeWishCard() {
-            const modal = document.getElementById('wishModal');
-            const modalCard = document.getElementById('modalCard');
+      contentBox.innerHTML = `
+        <div class="flex flex-col items-center">
+          <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
+            <img src="https://media.tenor.com/mKr-KcMW9RcAAAAi/cute-bears.gif" 
+                 alt="Happy Celebration GIF" 
+                 class="w-full h-full object-cover">
+          </div>
 
-            clearTimeout(typingTimeout);
+          <h2 class="text-2xl sm:text-3xl font-bold text-rose-950 mb-2 leading-snug text-glow-pink">
+            Yayyy! စိတ်ကောက်ပြေပြီဆို အာဘွားယူ..! 🥰💖
+          </h2>
 
-            modal.classList.remove('opacity-100', 'pointer-events-auto');
-            modal.classList.add('opacity-0', 'pointer-events-none');
+          <p class="text-base sm:text-lg text-rose-900 font-bold mb-6 text-glow-pink">
+            နောက်ဒီလိုတွေမဖြစ်အောင်နေကြမယ်နော် ✨
+          </p>
 
-            modalCard.classList.remove('scale-100');
-            modalCard.classList.add('scale-90');
-        }
+          <!-- Epostcard Trigger Button -->
+          <button onclick="triggerFloatingPostcard()" 
+                  class="jelly-pink-yes text-white font-bold py-3.5 px-8 text-base sm:text-lg flex items-center justify-center cursor-pointer animate-bounce">
+            Love Letter for you
+          </button>
+        </div>
+      `;
+    }
 
-        function closeWishCardOnBg(event) {
-            if (event.target.id === 'wishModal') {
-                closeWishCard();
-            }
-        }
+    function triggerFloatingPostcard() {
+      const floatingEnv = document.getElementById('floatingPostcard');
+      const backdrop = document.getElementById('envelopeBackdrop');
 
-        /* CD & Music Functions */
-        function toggleMusic(event) {
-            event.stopPropagation();
-            const audio = document.getElementById('bgMusic');
-            const cd = document.getElementById('cdDisc');
-            const musicStatus = document.getElementById('musicStatus');
+      backdrop.classList.remove('hidden');
+      floatingEnv.classList.remove('hidden');
+      floatingEnv.classList.add('animate-envelope-pop');
 
-            if (isPlaying) {
-                audio.pause();
-                cd.classList.remove('cd-spinning');
-                musicStatus.classList.add('hidden');
-                isPlaying = false;
-            } else {
-                audio.play().then(() => {
-                    cd.classList.add('cd-spinning');
-                    musicStatus.classList.remove('hidden');
-                    isPlaying = true;
-                }).catch(err => console.log("Audio autoplay prevented", err));
-            }
-        }
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.5 },
+        colors: ['#ff477e', '#fbcfe8', '#ffffff', '#fbbf24']
+      });
+    }
 
-        /* Full Photo Modal Functions */
-        function openPhotoModal(event) {
-            event.stopPropagation();
-            const photoModal = document.getElementById('photoModal');
-            photoModal.classList.remove('opacity-0', 'pointer-events-none');
-            photoModal.classList.add('opacity-100', 'pointer-events-auto');
-        }
+    function openApologyLetter() {
+      const modal = document.getElementById('letterModal');
+      const paper = document.getElementById('paperLetter');
+      const floatingEnv = document.getElementById('floatingPostcard');
+      const backdrop = document.getElementById('envelopeBackdrop');
 
-        function closePhotoModal() {
-            const photoModal = document.getElementById('photoModal');
-            photoModal.classList.remove('opacity-100', 'pointer-events-auto');
-            photoModal.classList.add('opacity-0', 'pointer-events-none');
-        }
-    </script>
+      floatingEnv.classList.add('hidden');
+      backdrop.classList.add('hidden');
+
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      paper.classList.remove('scale-90');
+      paper.classList.add('scale-100');
+
+      confetti({
+        particleCount: 75,
+        spread: 70,
+        origin: { y: 0.5 },
+        colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff', '#fbbf24']
+      });
+    }
+
+    function closeApologyLetter() {
+      const modal = document.getElementById('letterModal');
+      const paper = document.getElementById('paperLetter');
+
+      paper.classList.remove('scale-100');
+      paper.classList.add('scale-90');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function handleFinalAcceptClick() {
+      sendFormspreeData({
+        event: "Final Acceptance Confirmed",
+        message: "'လက်ခံပါတယ်' ဆိုတဲ့ ခလုတ်ကို နှိပ်လိုက်ပါပြီ!",
+        time: new Date().toLocaleString()
+      });
+
+      closeApologyLetter();
+    }
+
+    window.onload = function() {
+      createHearts();
+    };
+  </script>
 </body>
 </html>
