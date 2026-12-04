@@ -1,184 +1,770 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ဘာတွေမျှော်လင့်နေတာလဲ</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Love Surprise</title>
+    <!-- Google Fonts for Burmese Typography & Handwritten Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Padauk:wght@400;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pyidaungsu', 'Padauk', sans-serif;
+        }
 
-  <!-- Google Fonts: Noto Sans Myanmar for clean Burmese typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500&display=swap" rel="stylesheet" />
+        /* Spaced & Clear Purple Grid Background */
+        body {
+            background-color: #f3e8ff;
+            background-image: 
+                linear-gradient(to right, rgba(126, 34, 206, 0.28) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(126, 34, 206, 0.28) 1px, transparent 1px),
+                radial-gradient(circle at top left, #ede9fe, #e9d5ff, #ddd6fe);
+            background-size: 48px 48px, 48px 48px, 100% 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 15px;
+        }
 
-  <style>
-    /* Base setup ensuring exact 100dvh full-screen view with no scrollbars */
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background-color: #0b0f19;
-      background-image: linear-gradient(145deg, #0b0f19 0%, #111827 50%, #141b2d 100%);
-      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+        .card-container {
+            width: 100%;
+            max-width: 440px;
+            min-height: 520px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
 
-    /* Subtle slow-breathing radial ambient glow in the center */
-    .ambient-glow {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 75vw;
-      height: 75vw;
-      max-width: 720px;
-      max-height: 720px;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(
-        circle,
-        rgba(99, 102, 241, 0.08) 0%,
-        rgba(56, 189, 248, 0.03) 40%,
-        rgba(11, 15, 25, 0) 70%
-      );
-      border-radius: 9999px;
-      pointer-events: none;
-      animation: breathe 8s ease-in-out infinite;
-    }
+        /* Translucent Soft Purple Glassmorphism Card Style */
+        .interactive-card {
+            background: rgba(250, 245, 255, 0.88);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(107, 33, 168, 0.16), inset 0 0 25px rgba(255, 255, 255, 0.9);
+            text-align: center;
+            width: 100%;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            transition: all 0.4s ease;
+        }
 
-    @keyframes breathe {
-      0%, 100% {
-        transform: translate(-50%, -50%) scale(0.95);
-        opacity: 0.65;
-      }
-      50% {
-        transform: translate(-50%, -50%) scale(1.08);
-        opacity: 1;
-      }
-    }
+        .step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
 
-    /* Burmese text styling with generous line-height so diacritics never clip */
-    .typing-text {
-      font-size: clamp(1.5rem, 4vw, 2.75rem);
-      line-height: 1.8;
-      font-weight: 400;
-      color: #f1f5f9;
-      letter-spacing: 0.01em;
-      text-shadow: 0 4px 24px rgba(148, 163, 184, 0.16), 0 1px 2px rgba(0, 0, 0, 0.5);
-    }
+        .step.active {
+            display: flex;
+        }
 
-    /* Sleek vertical blinking cursor */
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.15em;
-      background-color: #cbd5e1;
-      margin-left: 5px;
-      vertical-align: -0.18em;
-      border-radius: 2px;
-      box-shadow: 0 0 10px rgba(203, 213, 225, 0.45);
-      transition: opacity 0.15s ease;
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
 
-    .cursor.blinking {
-      animation: cursorBlink 1.1s ease-in-out infinite;
-    }
+        img.gif-box {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(126, 34, 206, 0.18);
+            border: 4px solid rgba(255, 255, 255, 0.95);
+        }
 
-    @keyframes cursorBlink {
-      0%, 45% {
-        opacity: 1;
-      }
-      55%, 100% {
-        opacity: 0;
-      }
-    }
-  </style>
+        /* Step 1, 2, 3 Question Text */
+        h2,
+        h2 b {
+            color: #4c1d95 !important;
+            font-size: 1.65rem !important;
+            line-height: 1.55 !important;
+            font-weight: 700 !important;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95) !important;
+            padding: 0 6px !important;
+        }
+
+        @media (max-width: 420px) {
+            h2,
+            h2 b {
+                font-size: 1.45rem !important;
+            }
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            min-height: 110px;
+            position: relative;
+            padding: 10px;
+        }
+
+        /* Modern Soft Rounded & Floating Shadow Buttons with Border */
+        button {
+            padding: 16px 32px;
+            min-height: 58px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.8px;
+            user-select: none;
+            touch-action: manipulation;
+            min-width: 130px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Vibrant Purple-Violet Yes Button */
+        .btn-yes {
+            background: linear-gradient(135deg, #9333ea, #6d28d9);
+            color: white;
+            border: 2px solid #e9d5ff;
+            box-shadow: 0 10px 25px rgba(109, 40, 217, 0.35);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.06);
+            border-color: #ffffff;
+            box-shadow: 0 14px 32px rgba(109, 40, 217, 0.5);
+        }
+
+        .btn-yes:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Soft Lavender-Indigo No Button */
+        .btn-no {
+            background: linear-gradient(135deg, #c084fc, #a855f7);
+            color: #ffffff;
+            border: 2px solid #f3e8ff;
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.32);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-4px) scale(1.05);
+            border-color: #ffffff;
+            box-shadow: 0 14px 32px rgba(168, 85, 247, 0.48);
+        }
+
+        /* Popup Container Wrapper */
+        .btn-no-wrapper {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Glowing Warning Text */
+        .popup-warning {
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: transparent;
+            color: #7e22ce;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: none;
+            z-index: 10000;
+            pointer-events: none;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.98), 0 0 14px rgba(168, 85, 247, 0.55);
+            animation: popupFloat 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popupFloat {
+            0% { opacity: 0; transform: translate(-50%, 15px) scale(0.7); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        /* Running No Button Wrapper (For Step 2) */
+        .escaping-wrapper {
+            position: relative;
+            transition: top 0.2s ease-out, left 0.2s ease-out;
+            z-index: 9999;
+        }
+
+        .escaping-wrapper.escaped {
+            position: fixed !important;
+            margin: 0 !important;
+        }
+
+        /* Gravity Fall Physics Animation for Step 3 No Button */
+        .gravity-fall {
+            animation: gravityFallAnim 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards !important;
+            pointer-events: none;
+        }
+
+        @keyframes gravityFallAnim {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            30% {
+                transform: translateY(-20px) rotate(-15deg);
+            }
+            100% {
+                transform: translateY(600px) rotate(120deg);
+                opacity: 0;
+            }
+        }
+
+        /* Falling Swaying GIF Container (Between Step 3 & Step 4) */
+        .falling-envelope-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            animation: fallAndSway 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatGentle 2.6s ease-in-out infinite 3.2s;
+        }
+
+        @keyframes fallAndSway {
+            0% {
+                transform: translateY(-280px) rotate(-18deg);
+                opacity: 0;
+            }
+            30% {
+                transform: translateY(-120px) rotate(14deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translateY(20px) rotate(-10deg);
+            }
+            85% {
+                transform: translateY(-8px) rotate(6deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% {
+                transform: translateY(0px) rotate(-4deg);
+            }
+            50% {
+                transform: translateY(-14px) rotate(4deg);
+            }
+        }
+
+        /* Frame-less Transparent GIF */
+        .no-frame-gif {
+            width: 210px;
+            height: auto;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            filter: drop-shadow(0 12px 20px rgba(88, 28, 135, 0.25));
+            transition: transform 0.3s ease;
+        }
+
+        .falling-envelope-container:hover .no-frame-gif {
+            transform: scale(1.08);
+        }
+
+        .tap-hint-badge {
+            margin-top: 18px;
+            background: rgba(250, 245, 255, 0.94);
+            color: #6b21a8;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 8px 20px rgba(107, 33, 168, 0.16);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            animation: pulseHint 1.6s infinite ease-in-out;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        /* ==========================================================
+           REALISTIC STATIONERY LOVE LETTER DESIGN (STEP 4)
+           ========================================================== */
+        .paper-letter-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            margin: 0 auto;
+            padding: 14px 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .paper-letter-pop {
+            animation: popInLetter 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popInLetter {
+            0% {
+                opacity: 0;
+                transform: scale(0.35) rotate(-8deg) translateY(25px);
+            }
+            70% {
+                transform: scale(1.02) rotate(0.8deg) translateY(-2px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg) translateY(0);
+            }
+        }
+
+        /* Layered back paper sheet for realistic depth */
+        .paper-letter-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 18px 12px 10px 12px;
+            background: linear-gradient(145deg, #ede9fe, #e9d5ff);
+            border-radius: 8px 14px 10px 6px;
+            transform: rotate(-2.2deg);
+            box-shadow: 0 12px 26px rgba(59, 7, 100, 0.16);
+            z-index: -1;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+
+        .romantic-paper-sheet {
+            position: relative;
+            width: 100%;
+            padding: 44px 28px 34px 32px;
+            border-radius: 6px 14px 12px 6px;
+            text-align: left;
+
+            /* Realistic textured stationery paper + subtle ruled lines */
+            background-color: #fcfaff;
+            background-image:
+                /* Soft vignette & warm/purple paper lighting */
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92), transparent 52%),
+                radial-gradient(circle at 88% 90%, rgba(216, 180, 254, 0.32), transparent 55%),
+                /* Subtle fine paper grain dots */
+                radial-gradient(rgba(107, 33, 168, 0.045) 0.65px, transparent 0.65px),
+                /* Delicate stationery horizontal writing lines */
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 31px,
+                    rgba(147, 51, 234, 0.11) 31px,
+                    rgba(147, 51, 234, 0.11) 32px
+                );
+            background-size:
+                100% 100%,
+                100% 100%,
+                12px 12px,
+                100% 32px;
+            background-position:
+                0 0,
+                0 0,
+                0 0,
+                0 68px;
+
+            /* Realistic paper edge highlight & multi-layer drop shadow */
+            border: 1px solid rgba(216, 180, 254, 0.75);
+            border-left: 4px solid rgba(168, 85, 247, 0.35);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset -8px -8px 18px rgba(126, 34, 206, 0.06),
+                0 18px 35px rgba(59, 7, 100, 0.18),
+                0 4px 10px rgba(59, 7, 100, 0.08);
+        }
+
+        /* Subtle curled bottom-right paper corner effect */
+        .romantic-paper-sheet::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 28px;
+            height: 28px;
+            border-bottom-right-radius: 12px;
+            background: linear-gradient(135deg, transparent 52%, rgba(147, 51, 234, 0.16) 53%, rgba(233, 213, 255, 0.85) 100%);
+            box-shadow: -2px -2px 5px rgba(88, 28, 135, 0.08);
+            pointer-events: none;
+        }
+
+        /* Realistic Wax Seal / Ribbon Stamp at Top */
+        .letter-badge {
+            position: absolute;
+            top: -17px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            background: radial-gradient(circle at 30% 25%, #a855f7, #7e22ce 65%, #581c87 100%);
+            color: #faf5ff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 6px 20px;
+            border-radius: 999px;
+            letter-spacing: 1px;
+            border: 1.5px solid rgba(243, 232, 255, 0.75);
+            box-shadow:
+                inset 0 1px 2px rgba(255, 255, 255, 0.5),
+                inset 0 -2px 4px rgba(30, 0, 56, 0.45),
+                0 6px 14px rgba(88, 28, 135, 0.35);
+            white-space: nowrap;
+        }
+
+        .romantic-content {
+            font-family: 'Pyidaungsu', sans-serif;
+            color: #2e1065;
+            line-height: 2;
+            font-size: 0.98rem;
+            margin-top: 6px;
+        }
+
+        .romantic-content p {
+            text-shadow: 0 0.5px 0.5px rgba(46, 16, 101, 0.18);
+        }
+
+        .romantic-title {
+            text-align: center;
+            font-size: 1.38rem;
+            color: #6b21a8;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.25);
+            position: relative;
+        }
+
+        .romantic-title::after {
+            content: "✦";
+            position: absolute;
+            bottom: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #faf5ff;
+            padding: 0 8px;
+            font-size: 0.85rem;
+            color: #9333ea;
+        }
+
+        .romantic-signature {
+            text-align: right;
+            margin-top: 24px;
+            font-weight: 700;
+            color: #581c87;
+            font-size: 1.08rem;
+            font-family: 'Caveat', cursive, 'Pyidaungsu', sans-serif;
+            letter-spacing: 0.5px;
+        }
+    </style>
 </head>
-<body class="relative flex items-center justify-center w-full h-[100dvh] px-6 cursor-pointer">
-  
-  <!-- Calm radial background aura -->
-  <div class="ambient-glow" aria-hidden="true"></div>
+<body>
 
-  <!-- Centered single line of Burmese text -->
-  <main class="relative z-10 flex items-center justify-center text-center max-w-full">
-    <p class="typing-text whitespace-nowrap" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
-      <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
-    </p>
-  </main>
+    <div class="card-container">
+        
+        <!-- STEP 1 -->
+        <div class="interactive-card step active" id="step-1">
+            <img class="gif-box" src="https://media.tenor.com/DXs3gd7Ce0kAAAAi/bubu-dudu-sseeyall.gif" alt="Cute Gif 1">
+            <h2><b>ကိုယ်တို့ သငယ်ချင်းအဆင့်ထပ်ပိုကြည့်ရအောင်လေ</b></h2>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="playClickSound(); nextStep(2)">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-1-wrapper">
+                    <button class="btn-no" id="btn-no-1" onclick="handleGuiltTripNo1()">No</button>
+                </div>
+            </div>
+        </div>
 
-  <script>
-    (function () {
-      const sentence = "ဘာတွေမျှော်လင့်နေတာလဲ";
-      const outputEl = document.getElementById("typed-output");
-      const cursorEl = document.getElementById("cursor");
+        <!-- STEP 2 -->
+        <div class="interactive-card step" id="step-2">
+            <img class="gif-box" src="https://media.tenor.com/jGhCgiy4v24AAAAi/bubu-dudu-sseeyall.gif" alt="Cute Gif 2">
+            <h2><b>ကိုယ့်အချစ်ကိုလက်ခံပေးနိုင်မလား?</b></h2>
+            <div class="btn-group" id="btn-container-2">
+                <button class="btn-yes" onclick="playClickSound(); nextStep(3)">Yes</button>
+                <div class="btn-no-wrapper escaping-wrapper" id="btn-no-2-wrapper" onmouseover="moveNoButton(event, 'btn-no-2-wrapper')" onclick="moveNoButton(event, 'btn-no-2-wrapper')" ontouchstart="moveNoButton(event, 'btn-no-2-wrapper')">
+                    <button class="btn-no" id="btn-no-2">No</button>
+                </div>
+            </div>
+        </div>
 
-      let typingTimer = null;
-      let startDelayTimer = null;
+        <!-- STEP 3 -->
+        <div class="interactive-card step" id="step-3">
+            <img class="gif-box" src="https://media.tenor.com/CA5EAS56NsoAAAAi/sseeyall-bubu-dudu.gif" alt="Cute Gif 3">
+            <h2><b>ကိုယ်တို့အတည်တွဲရအောင်လေနော် ဟိဟိ</b></h2>
+            <div class="btn-group" id="btn-container-3">
+                <button class="btn-yes" id="btn-yes-3" onclick="playSuccessSound(); nextStep('falling')">Yes</button>
+                <div class="btn-no-wrapper" id="btn-no-3-wrapper">
+                    <button class="btn-no" id="btn-no-3" onmouseover="handleGravityFall(event)" onclick="handleGravityFall(event)" ontouchstart="handleGravityFall(event)">No</button>
+                </div>
+            </div>
+        </div>
 
-      /**
-       * Segments Burmese Unicode text into proper grapheme clusters
-       * so combining vowels, medials, and asat marks (e.g., မျှော်, လင့်)
-       * appear intact without broken dotted circles.
-       */
-      function getGraphemeClusters(text) {
-        try {
-          if (typeof Intl !== "undefined" && Intl.Segmenter) {
-            const segmenter = new Intl.Segmenter("my", { granularity: "grapheme" });
-            return Array.from(segmenter.segment(text), (item) => item.segment);
-          }
-        } catch (error) {
-          console.warn("Intl.Segmenter unavailable, using Unicode regex fallback.", error);
+        <!-- STEP 3.5: FALLING GIF STEP -->
+        <div class="step" id="step-falling" style="width: 100%;">
+            <div class="falling-envelope-container" onclick="openLetter()">
+                <!-- Frame-less Transparent Envelope GIF -->
+                <img class="no-frame-gif" src="https://media.tenor.com/GwpOU67eGI0AAAAi/tkthao219-bubududu.gif" alt="Falling Envelope GIF">
+                <div class="tap-hint-badge">✉️ ePostcard For You ✨</div>
+            </div>
+        </div>
+
+        <!-- STEP 4 (Realistic Romantic Love Letter Paper Card) -->
+        <div class="step" id="step-4" style="width: 100%;">
+            <div class="paper-letter-wrapper paper-letter-pop">
+                <div class="romantic-paper-sheet">
+                    <div class="letter-badge">I Love You</div>
+
+                    <div class="romantic-content">
+                        <div class="romantic-title">Lysm ..My Dear</div>
+                        <p>ငါ မင်းအပေါ်မှာ ဒီအဆင့်ထပ်ပိုမိနေပြီ</p>
+                        <br>
+                        <p>ငါတို့ဒီအဆင့်ထပ်ပိုကြည့်ရအောင်နော် ငါတကယ်မင်းကိုချစ်မိနေပြီ</p>
+                        <br>
+                        <p>ပြန်ချစ်ပါတော့နော်</p>
+                        
+                        <div class="romantic-signature">
+                           Please love me back .. 💜
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // 1. Click Sound Effect (Soft Pop)
+        function playClickSound() {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
         }
 
-        // Safe fallback regex grouping Myanmar base consonants with dependent signs/virama
-        const myanmarClusterRegex = /[\u1000-\u102A\u103F\u104E](?:[\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D]|\u1039[\u1000-\u102A\u103F])*|./gu;
-        return text.match(myanmarClusterRegex) || Array.from(text);
-      }
-
-      const clusters = getGraphemeClusters(sentence);
-
-      /**
-       * Clears any active timers and runs the typing animation from the beginning.
-       */
-      function startTypingAnimation() {
-        if (typingTimer) clearTimeout(typingTimer);
-        if (startDelayTimer) clearTimeout(startDelayTimer);
-
-        outputEl.textContent = "";
-        cursorEl.classList.remove("blinking");
-        cursorEl.style.opacity = "1";
-
-        let index = 0;
-
-        function typeNextCluster() {
-          if (index < clusters.length) {
-            outputEl.textContent += clusters[index];
-            index++;
-
-            // Natural human-like typing cadence between 130ms and 165ms
-            const naturalDelay = Math.floor(Math.random() * 36) + 130;
-            typingTimer = setTimeout(typeNextCluster, naturalDelay);
-          } else {
-            // Keep sentence visible and resume gentle cursor blink upon completion
-            cursorEl.classList.add("blinking");
-          }
+        // 2. Success Chime Sound Effect (Magical Happy Chime)
+        function playSuccessSound() {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            notes.forEach((freq, index) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + index * 0.08);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + index * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + index * 0.08 + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + index * 0.08);
+                osc.stop(audioCtx.currentTime + index * 0.08 + 0.25);
+            });
         }
 
-        // Brief calm pause before first character types
-        startDelayTimer = setTimeout(typeNextCluster, 400);
-      }
+        // 3. Warning / Tonal Sound Effect
+        function playWarningSound() {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.15);
+        }
 
-      // Start animation on page load
-      window.addEventListener("load", startTypingAnimation);
+        const warnings = [
+            "SURE?",
+            "PLEASE!",
+            "TRY AGAIN!!",
+            "DON'T!"
+        ];
 
-      // Replay animation smoothly when clicking or tapping anywhere on the screen
-      document.body.addEventListener("click", startTypingAnimation);
-    })();
-  </script>
+        function getRandomWarning() {
+            return warnings[Math.floor(Math.random() * warnings.length)];
+        }
+
+        // Formspree သို့ Data ပို့ပေးမည့် API Function
+        function sendToFormspree(userResponse, stepName) {
+            fetch("", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    Step: stepName,
+                    Answer: userResponse,
+                    Timestamp: new Date().toLocaleString()
+                })
+            }).catch(error => console.log("Error sending data to Formspree:", error));
+        }
+
+        // Display Borderless Glowing Popup above wrapper & play sound
+        let popupTimer;
+        function showPopupWarning(wrapperId) {
+            playWarningSound();
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+            
+            const oldPopup = wrapper.querySelector('.popup-warning');
+            if (oldPopup) oldPopup.remove();
+
+            const popup = document.createElement('div');
+            popup.className = 'popup-warning';
+            popup.innerText = getRandomWarning();
+            wrapper.appendChild(popup);
+
+            clearTimeout(popupTimer);
+            popupTimer = setTimeout(() => {
+                popup.remove();
+            }, 1200);
+        }
+
+        let step1ClickCount = 0;
+        const guiltTripTexts = [
+            "Are you sure?",
+            "Really?",
+            "Think of us!",
+            "Click Yes instead"
+        ];
+
+        function handleGuiltTripNo1() {
+            showPopupWarning('btn-no-1-wrapper');
+            const noBtn = document.getElementById('btn-no-1');
+
+            if (step1ClickCount < guiltTripTexts.length) {
+                noBtn.innerText = guiltTripTexts[step1ClickCount];
+                step1ClickCount++;
+            } else {
+                noBtn.innerText = 'Yes';
+                noBtn.className = 'btn-yes';
+                noBtn.onclick = function() {
+                    playClickSound();
+                    nextStep(2);
+                };
+            }
+        }
+
+        function nextStep(stepTarget) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            const targetElement = document.getElementById(`step-${stepTarget}`);
+            if (targetElement) {
+                targetElement.classList.add('active');
+            }
+
+            if (stepTarget === 2) {
+                sendToFormspree("Yes", "Step 1 ");
+                const no2Wrapper = document.getElementById('btn-no-2-wrapper');
+                if (no2Wrapper) no2Wrapper.style.display = 'inline-flex';
+            } else if (stepTarget === 3) {
+                sendToFormspree("Yes", "Step 2 ");
+                const no2Wrapper = document.getElementById('btn-no-2-wrapper');
+                if (no2Wrapper) {
+                    no2Wrapper.style.display = 'none';
+                }
+            } else if (stepTarget === 'falling') {
+                sendToFormspree("Yes", "Step 3 ");
+                const no3Wrapper = document.getElementById('btn-no-3-wrapper');
+                if (no3Wrapper) {
+                    no3Wrapper.style.display = 'none';
+                }
+            }
+        }
+
+        // Step 3.5 -> Step 4 Transition (Opens Letter with Pop-in animation)
+        function openLetter() {
+            playSuccessSound();
+            sendToFormspree("Opened Letter", "Step 4 (စာလွှာဖွင့်ကြည့်လိုက်သည်)");
+            nextStep(4);
+        }
+
+        // Step 2 Escape Function (Running No Button)
+        let isMoving = false;
+        function moveNoButton(e, wrapperId) {
+            if (e && e.type === 'touchstart') {
+                e.preventDefault();
+            }
+
+            showPopupWarning(wrapperId);
+            
+            if (isMoving) return;
+            isMoving = true;
+
+            const wrapper = document.getElementById(wrapperId);
+            
+            if (!wrapper.classList.contains('escaped')) {
+                document.body.appendChild(wrapper);
+                wrapper.classList.add('escaped');
+            }
+
+            const rect = wrapper.getBoundingClientRect();
+            const padding = 20;
+            const maxX = Math.max(padding, window.innerWidth - rect.width - padding);
+            const maxY = Math.max(padding, window.innerHeight - rect.height - padding);
+
+            const randomX = Math.min(Math.max(padding, Math.floor(Math.random() * maxX)), maxX);
+            const randomY = Math.min(Math.max(padding, Math.floor(Math.random() * maxY)), maxY);
+
+            wrapper.style.left = `${randomX}px`;
+            wrapper.style.top = `${randomY}px`;
+
+            setTimeout(() => { isMoving = false; }, 150);
+        }
+
+        // Step 3: Gravity Fall Physics Effect on Hover / Click
+        let isFallingTriggered = false;
+        function handleGravityFall(e) {
+            if (e && e.type === 'touchstart') {
+                e.preventDefault();
+            }
+
+            if (isFallingTriggered) return;
+            isFallingTriggered = true;
+
+            showPopupWarning('btn-no-3-wrapper');
+
+            const noBtn = document.getElementById('btn-no-3');
+            noBtn.classList.add('gravity-fall');
+
+            setTimeout(() => {
+                noBtn.style.display = 'none';
+            }, 800);
+        }
+    </script>
 </body>
 </html>
