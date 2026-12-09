@@ -3,52 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ဘာတွေမျှော်လင့်နေတာလဲ</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Epostcard MM — ဘာတွေမျှော်လင့်နေတာလဲ</title>
 
-  <!-- Google Fonts: Noto Sans Myanmar for clean Burmese typography -->
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Google Fonts: Noto Sans Myanmar & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* Base setup ensuring exact 100dvh full-screen view with no scrollbars */
+    :root {
+      --sky-top: #e0f2fe;
+      --sky-mid: #bae6fd;
+      --sky-bottom: #7dd3fc;
+      --ink-primary: #0c4a6e;
+      --ink-secondary: #0369a1;
+      --glass-bg: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 20px 50px rgba(14, 116, 144, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background-color: #0b0f19;
-      background-image: linear-gradient(145deg, #0b0f19 0%, #111827 50%, #141b2d 100%);
-      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', sans-serif;
+      background: linear-gradient(145deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+      font-family: 'Noto Sans Myanmar', 'Inter', 'Padauk', 'Pyidaungsu', sans-serif;
+      color: var(--ink-primary);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Subtle slow-breathing radial ambient glow in the center */
-    .ambient-glow {
+    /* Sky Blue Grid Overlay */
+    .sky-grid {
       position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 75vw;
-      height: 75vw;
-      max-width: 720px;
-      max-height: 720px;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(
-        circle,
-        rgba(99, 102, 241, 0.08) 0%,
-        rgba(56, 189, 248, 0.03) 40%,
-        rgba(11, 15, 25, 0) 70%
-      );
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.16) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+    }
+
+    /* Floating Liquid Orbs */
+    .liquid-orb {
+      position: fixed;
       border-radius: 9999px;
       pointer-events: none;
+      filter: blur(42px);
+      opacity: 0.75;
+      animation: floatOrb 10s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(56, 189, 248, 0.45) 65%, transparent 100%);
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.5) 0%, rgba(125, 211, 252, 0.35) 65%, transparent 100%);
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(56, 189, 248, 0.25) 70%, transparent 100%);
       animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(22px, -18px) scale(1.08);
+      }
     }
 
     @keyframes breathe {
@@ -57,31 +105,161 @@
         opacity: 0.65;
       }
       50% {
-        transform: translate(-50%, -50%) scale(1.08);
-        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.95;
       }
     }
 
-    /* Burmese text styling with generous line-height so diacritics never clip */
-    .typing-text {
-      font-size: clamp(1.5rem, 4vw, 2.75rem);
-      line-height: 1.8;
-      font-weight: 400;
-      color: #f1f5f9;
-      letter-spacing: 0.01em;
-      text-shadow: 0 4px 24px rgba(148, 163, 184, 0.16), 0 1px 2px rgba(0, 0, 0, 0.5);
+    /* Liquid Glass Container */
+    .liquid-glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Sleek vertical blinking cursor */
+    .liquid-glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.25) 100%);
+      pointer-events: none;
+    }
+
+    /* Liquid Glass Buttons */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .glass-btn:hover::after {
+      left: 130%;
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-web {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88) 0%, rgba(2, 132, 199, 0.92) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-web:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-tg {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.9) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-tg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(14, 165, 233, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-buy {
+      background: rgba(255, 255, 255, 0.62);
+      color: #0c4a6e;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-buy:hover {
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateY(-2px);
+    }
+
+    .btn-free {
+      background: rgba(224, 242, 254, 0.55);
+      color: #0369a1;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-free:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-free.is-running {
+      position: fixed;
+      z-index: 50;
+      margin: 0;
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Highlight Pulse when Buy is clicked */
+    .highlight-pulse {
+      animation: guidePulse 0.85s ease-in-out 2;
+    }
+
+    @keyframes guidePulse {
+      0%, 100% {
+        box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), 0 0 0 0 rgba(14, 165, 233, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 14px 32px rgba(2, 132, 199, 0.42), 0 0 0 10px rgba(14, 165, 233, 0);
+        transform: scale(1.04);
+      }
+    }
+
+    /* Burmese typing text */
+    .typing-text {
+      font-size: clamp(1.35rem, 4.2vw, 2.35rem);
+      line-height: 1.85;
+      font-weight: 600;
+      color: #0c4a6e;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.65);
+    }
+
     .cursor {
       display: inline-block;
-      width: 2px;
+      width: 2.5px;
       height: 1.15em;
-      background-color: #cbd5e1;
+      background-color: #0284c7;
       margin-left: 5px;
       vertical-align: -0.18em;
       border-radius: 2px;
-      box-shadow: 0 0 10px rgba(203, 213, 225, 0.45);
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.45);
       transition: opacity 0.15s ease;
     }
 
@@ -90,25 +268,106 @@
     }
 
     @keyframes cursorBlink {
-      0%, 45% {
-        opacity: 1;
-      }
-      55%, 100% {
-        opacity: 0;
-      }
+      0%, 45% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+
+    /* Advice Toast */
+    .advice-toast {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
   </style>
 </head>
-<body class="relative flex items-center justify-center w-full h-[100dvh] px-6 cursor-pointer">
-  
-  <!-- Calm radial background aura -->
-  <div class="ambient-glow" aria-hidden="true"></div>
+<body class="relative flex items-center justify-center w-full h-[100dvh] px-4 sm:px-6 cursor-pointer">
 
-  <!-- Centered single line of Burmese text -->
-  <main class="relative z-10 flex items-center justify-center text-center max-w-full">
-    <p class="typing-text whitespace-nowrap" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
-      <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
-    </p>
+  <!-- Sky Blue Grid & Liquid Orbs -->
+  <div class="sky-grid" aria-hidden="true"></div>
+  <div class="liquid-orb orb-1" aria-hidden="true"></div>
+  <div class="liquid-orb orb-2" aria-hidden="true"></div>
+  <div class="liquid-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Main Liquid Glass Card -->
+  <main class="relative z-10 w-full max-w-xl">
+    <div class="liquid-glass-card rounded-3xl px-5 py-7 sm:px-8 sm:py-9 text-center">
+      <div class="relative z-10 flex flex-col items-center gap-6">
+
+        <!-- Typing Headline -->
+        <p class="typing-text" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
+          <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
+        </p>
+
+        <!-- Primary Purchase Links: Website & Telegram -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+          <a
+            id="btn-website"
+            href="https://epost.cards/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-web w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Website ကဝယ်မယ်</span>
+          </a>
+
+          <a
+            id="btn-telegram"
+            href="https://t.me/epostcardmm?text=Epostcard%20Link%20%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%9D%E1%80%9A%E1%80%BA%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%9C%E1%80%AD%E1%80%AF%E1%80%B7%E1%80%95%E1%80%AB"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-tg w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66a1.5 1.5 0 0 0-1.64-.26L3.1 11.4a1.25 1.25 0 0 0 .08 2.34l4.38 1.46 1.7 5.26a1.1 1.1 0 0 0 1.84.42l2.58-2.5 4.44 3.28a1.4 1.4 0 0 0 2.2-.84l2.9-14.4a1.5 1.5 0 0 0-.28-1.76ZM9.7 14.5l7.95-5.16-6.28 6.45-.42 3.1-1.25-4.39Z"/>
+            </svg>
+            <span>Telegram ကဝယ်မယ်</span>
+          </a>
+        </div>
+
+        <!-- Subtle Divider -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-sky-500/30 to-transparent" aria-hidden="true"></div>
+
+        <!-- Bottom Choice Buttons: Buy & Free -->
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+          <button
+            id="btn-buy"
+            type="button"
+            class="glass-btn btn-buy flex-1 min-w-[130px]"
+          >
+            <span>ဝယ်မယ်</span>
+          </button>
+
+          <div id="free-placeholder" class="flex-1 min-w-[130px] flex justify-center">
+            <button
+              id="btn-free"
+              type="button"
+              class="glass-btn btn-free w-full"
+            >
+              <span>Free ယူမယ်</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Advice Banner (shown when clicking ဝယ်မယ်) -->
+        <div
+          id="advice-box"
+          role="status"
+          aria-live="polite"
+          class="advice-toast hidden rounded-2xl px-4 py-3 text-sm sm:text-base font-medium text-sky-900 w-full leading-relaxed"
+        >
+          အပေါ်က <strong>Website ကဝယ်မယ်</strong> (သို့) <strong>Telegram ကဝယ်မယ်</strong> ခလုတ်လေးကို နှိပ်ပြီး ဝယ်ယူနိုင်ပါတယ်နော် ✨
+        </div>
+
+      </div>
+    </div>
   </main>
 
   <script>
@@ -117,14 +376,18 @@
       const outputEl = document.getElementById("typed-output");
       const cursorEl = document.getElementById("cursor");
 
+      const btnWebsite = document.getElementById("btn-website");
+      const btnTelegram = document.getElementById("btn-telegram");
+      const btnBuy = document.getElementById("btn-buy");
+      const btnFree = document.getElementById("btn-free");
+      const freePlaceholder = document.getElementById("free-placeholder");
+      const adviceBox = document.getElementById("advice-box");
+
       let typingTimer = null;
       let startDelayTimer = null;
+      let adviceTimer = null;
+      let isFreeDetached = false;
 
-      /**
-       * Segments Burmese Unicode text into proper grapheme clusters
-       * so combining vowels, medials, and asat marks (e.g., မျှော်, လင့်)
-       * appear intact without broken dotted circles.
-       */
       function getGraphemeClusters(text) {
         try {
           if (typeof Intl !== "undefined" && Intl.Segmenter) {
@@ -134,17 +397,12 @@
         } catch (error) {
           console.warn("Intl.Segmenter unavailable, using Unicode regex fallback.", error);
         }
-
-        // Safe fallback regex grouping Myanmar base consonants with dependent signs/virama
         const myanmarClusterRegex = /[\u1000-\u102A\u103F\u104E](?:[\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D]|\u1039[\u1000-\u102A\u103F])*|./gu;
         return text.match(myanmarClusterRegex) || Array.from(text);
       }
 
       const clusters = getGraphemeClusters(sentence);
 
-      /**
-       * Clears any active timers and runs the typing animation from the beginning.
-       */
       function startTypingAnimation() {
         if (typingTimer) clearTimeout(typingTimer);
         if (startDelayTimer) clearTimeout(startDelayTimer);
@@ -159,24 +417,96 @@
           if (index < clusters.length) {
             outputEl.textContent += clusters[index];
             index++;
-
-            // Natural human-like typing cadence between 130ms and 165ms
             const naturalDelay = Math.floor(Math.random() * 36) + 130;
             typingTimer = setTimeout(typeNextCluster, naturalDelay);
           } else {
-            // Keep sentence visible and resume gentle cursor blink upon completion
             cursorEl.classList.add("blinking");
           }
         }
 
-        // Brief calm pause before first character types
-        startDelayTimer = setTimeout(typeNextCluster, 400);
+        startDelayTimer = setTimeout(typeNextCluster, 350);
       }
 
-      // Start animation on page load
-      window.addEventListener("load", startTypingAnimation);
+      function moveFreeButtonAcrossScreen() {
+        const rect = btnFree.getBoundingClientRect();
+        const btnWidth = rect.width || 140;
+        const btnHeight = rect.height || 48;
 
-      // Replay animation smoothly when clicking or tapping anywhere on the screen
+        if (!isFreeDetached) {
+          // Lock placeholder width/height so layout stays balanced
+          freePlaceholder.style.width = btnWidth + "px";
+          freePlaceholder.style.height = btnHeight + "px";
+          freePlaceholder.style.flex = "0 0 auto";
+
+          // Move button to body so fixed positioning is relative to the full viewport
+          btnFree.style.width = btnWidth + "px";
+          btnFree.style.left = rect.left + "px";
+          btnFree.style.top = rect.top + "px";
+          document.body.appendChild(btnFree);
+          btnFree.classList.add("is-running");
+          isFreeDetached = true;
+          // Force reflow before animating to the new coordinates
+          void btnFree.offsetWidth;
+        }
+
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+        const maxY = Math.max(margin, window.innerHeight - btnHeight - margin);
+
+        let nextX = margin + Math.random() * (maxX - margin);
+        let nextY = margin + Math.random() * (maxY - margin);
+
+        // Ensure it jumps a noticeable distance away from its current spot
+        const currentX = parseFloat(btnFree.style.left) || rect.left;
+        const currentY = parseFloat(btnFree.style.top) || rect.top;
+        for (let i = 0; i < 6; i++) {
+          const dist = Math.hypot(nextX - currentX, nextY - currentY);
+          if (dist > Math.min(window.innerWidth, window.innerHeight) * 0.28) break;
+          nextX = margin + Math.random() * (maxX - margin);
+          nextY = margin + Math.random() * (maxY - margin);
+        }
+
+        btnFree.style.left = Math.round(nextX) + "px";
+        btnFree.style.top = Math.round(nextY) + "px";
+      }
+
+      function showPurchaseAdvice() {
+        adviceBox.classList.remove("hidden");
+        btnWebsite.classList.remove("highlight-pulse");
+        btnTelegram.classList.remove("highlight-pulse");
+        void btnWebsite.offsetWidth;
+        btnWebsite.classList.add("highlight-pulse");
+        btnTelegram.classList.add("highlight-pulse");
+
+        if (adviceTimer) clearTimeout(adviceTimer);
+        adviceTimer = setTimeout(() => {
+          btnWebsite.classList.remove("highlight-pulse");
+          btnTelegram.classList.remove("highlight-pulse");
+        }, 1800);
+      }
+
+      // Prevent button/link clicks from restarting typing animation
+      [btnWebsite, btnTelegram, btnBuy, btnFree].forEach((el) => {
+        el.addEventListener("click", (e) => e.stopPropagation());
+      });
+
+      btnBuy.addEventListener("click", showPurchaseAdvice);
+      btnFree.addEventListener("click", moveFreeButtonAcrossScreen);
+
+      // Keep running button inside viewport on resize
+      window.addEventListener("resize", () => {
+        if (!isFreeDetached) return;
+        const rect = btnFree.getBoundingClientRect();
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+        const clampedX = Math.min(Math.max(margin, rect.left), maxX);
+        const clampedY = Math.min(Math.max(margin, rect.top), maxY);
+        btnFree.style.left = Math.round(clampedX) + "px";
+        btnFree.style.top = Math.round(clampedY) + "px";
+      });
+
+      window.addEventListener("load", startTypingAnimation);
       document.body.addEventListener("click", startTypingAnimation);
     })();
   </script>
