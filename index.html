@@ -1,649 +1,514 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Love Surprise</title>
-    <!-- Google Fonts for Burmese Typography & Handwritten Aesthetics -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Padauk:wght@400;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Pyidaungsu', 'Padauk', sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epostcard MM — ဘာတွေမျှော်လင့်နေတာလဲ</title>
 
-        /* Soft Green Argyle / Plaid Pattern Background (CSS ပုံစံဖန်တီးထားခြင်း) */
-        body {
-            background-color: #d8f3dc;
-            background-image: 
-                linear-gradient(45deg, rgba(149, 213, 178, 0.4) 25%, transparent 25%), 
-                linear-gradient(-45deg, rgba(149, 213, 178, 0.4) 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, rgba(149, 213, 178, 0.4) 75%), 
-                linear-gradient(-45deg, transparent 75%, rgba(149, 213, 178, 0.4) 75%),
-                linear-gradient(135deg, rgba(82, 183, 136, 0.25) 0%, rgba(183, 228, 199, 0.25) 100%);
-            background-size: 60px 60px;
-            background-position: 0 0, 0 30px, 30px -30px, -30px 0px, 0 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            padding: 15px;
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-        .card-container {
-            width: 100%;
-            max-width: 440px;
-            min-height: 520px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
+  <!-- Google Fonts: Noto Sans Myanmar & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        /* Translucent Soft Green Glassmorphism Card Style */
-        .interactive-card {
-            background: rgba(255, 255, 255, 0.92);
-            padding: 35px 22px;
-            border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(45, 106, 79, 0.15);
-            text-align: center;
-            width: 100%;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: none;
-            transition: all 0.4s ease;
-        }
+  <style>
+    :root {
+      --sky-top: #e0f2fe;
+      --sky-mid: #bae6fd;
+      --sky-bottom: #7dd3fc;
+      --ink-primary: #0c4a6e;
+      --ink-secondary: #0369a1;
+      --glass-bg: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 20px 50px rgba(14, 116, 144, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
 
-        .step {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            animation: fadeIn 0.4s ease-in-out forwards;
-        }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+      font-family: 'Noto Sans Myanmar', 'Inter', 'Padauk', 'Pyidaungsu', sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .step.active {
-            display: flex;
-        }
+    /* Sky Blue Grid Overlay */
+    .sky-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.16) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
+    /* Floating Liquid Orbs */
+    .liquid-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(42px);
+      opacity: 0.75;
+      animation: floatOrb 10s ease-in-out infinite;
+    }
 
-        /* GIF Box */
-        img.gif-box {
-            width: 170px;
-            height: 170px;
-            object-fit: cover;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(64, 145, 108, 0.25);
-            border: none;
-        }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(56, 189, 248, 0.45) 65%, transparent 100%);
+    }
 
-        /* Step 1, 2, 3 ရဲ့ မေးခွန်းစာသားများ */
-        .interactive-card h2 {
-            color: #2d6a4f !important;
-            font-size: 1.5rem !important;
-            line-height: 1.5 !important;
-            font-weight: 700 !important;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-            margin: 0 !important;
-        }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.5) 0%, rgba(125, 211, 252, 0.35) 65%, transparent 100%);
+      animation-delay: -4s;
+    }
 
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            width: 100%;
-            min-height: 110px;
-            position: relative;
-            padding: 10px;
-        }
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(56, 189, 248, 0.25) 70%, transparent 100%);
+      animation: breathe 8s ease-in-out infinite;
+    }
 
-        button {
-            padding: 18px 40px;
-            min-height: 60px;
-            font-size: 1.25rem;
-            font-weight: 800;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, background 0.25s ease;
-            letter-spacing: 1px;
-            user-select: none;
-            touch-action: manipulation;
-            min-width: 130px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-        }
+    @keyframes floatOrb {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(22px, -18px) scale(1.08);
+      }
+    }
 
-        .btn-yes {
-            background: linear-gradient(135deg, #52b788, #2d6a4f);
-            color: white;
-            box-shadow: 0 8px 25px rgba(45, 106, 79, 0.4);
-        }
+    @keyframes breathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.95;
+      }
+    }
 
-        .btn-yes:hover {
-            transform: translateY(-3px) scale(1.06);
-            box-shadow: 0 12px 30px rgba(45, 106, 79, 0.6);
-        }
+    /* Liquid Glass Container */
+    .liquid-glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+    }
 
-        .btn-yes:active {
-            transform: translateY(1px) scale(0.98);
-        }
+    .liquid-glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.25) 100%);
+      pointer-events: none;
+    }
 
-        .btn-no {
-            background: linear-gradient(135deg, #74c69d, #52b788);
-            color: white;
-            box-shadow: 0 8px 25px rgba(116, 198, 157, 0.4);
-        }
+    /* Liquid Glass Buttons */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+    }
 
-        .btn-no:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 12px 30px rgba(116, 198, 157, 0.6);
-        }
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
 
-        /* Popup Container Wrapper */
-        .btn-no-wrapper {
-            position: relative;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-        }
+    .glass-btn:hover::after {
+      left: 130%;
+    }
 
-        /* Soft Green Popup Warning Window Above Button */
-        .popup-warning {
-            position: absolute;
-            bottom: 110%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(230, 244, 234, 0.95);
-            color: #2d6a4f;
-            border: 2px solid #74c69d;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            white-space: nowrap;
-            box-shadow: 0 6px 18px rgba(45, 106, 79, 0.18);
-            z-index: 10000;
-            pointer-events: none;
-            backdrop-filter: blur(4px);
-            animation: popupBounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
 
-        .popup-warning::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 6px;
-            border-style: solid;
-            border-color: #74c69d transparent transparent transparent;
-        }
+    .btn-web {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88) 0%, rgba(2, 132, 199, 0.92) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
 
-        @keyframes popupBounce {
-            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
-            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-        }
+    .btn-web:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
 
-        /* Step 2 Full Screen Running No Button */
-        #btn-no-2-wrapper {
-            position: relative;
-            transition: top 0.2s ease-out, left 0.2s ease-out;
-            z-index: 9999;
-        }
+    .btn-tg {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.9) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
 
-        #btn-no-2-wrapper.escaped {
-            position: fixed !important;
-            margin: 0 !important;
-        }
+    .btn-tg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(14, 165, 233, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
 
-        /* Falling Swaying GIF Container (Between Step 3 & Step 4) */
-        .falling-envelope-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 20px;
-            user-select: none;
-            animation: fallAndSway 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatGentle 2.6s ease-in-out infinite 3.2s;
-        }
+    .btn-buy {
+      background: rgba(255, 255, 255, 0.62);
+      color: #0c4a6e;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
 
-        @keyframes fallAndSway {
-            0% {
-                transform: translateY(-280px) rotate(-18deg);
-                opacity: 0;
-            }
-            30% {
-                transform: translateY(-120px) rotate(14deg);
-                opacity: 1;
-            }
-            60% {
-                transform: translateY(20px) rotate(-10deg);
-            }
-            85% {
-                transform: translateY(-8px) rotate(6deg);
-            }
-            100% {
-                transform: translateY(0px) rotate(0deg);
-                opacity: 1;
-            }
-        }
+    .btn-buy:hover {
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateY(-2px);
+    }
 
-        @keyframes floatGentle {
-            0%, 100% {
-                transform: translateY(0px) rotate(-4deg);
-            }
-            50% {
-                transform: translateY(-14px) rotate(4deg);
-            }
-        }
+    .btn-free {
+      background: rgba(224, 242, 254, 0.55);
+      color: #0369a1;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
 
-        /* Frame-less Transparent GIF */
-        .no-frame-gif {
-            width: 210px;
-            height: auto;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
-            filter: drop-shadow(0 12px 20px rgba(45, 106, 79, 0.25));
-            transition: transform 0.3s ease;
-        }
+    .btn-free:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
 
-        .falling-envelope-container:hover .no-frame-gif {
-            transform: scale(1.08);
-        }
+    .btn-free.is-running {
+      position: fixed;
+      z-index: 50;
+      margin: 0;
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
 
-        .tap-hint-badge {
-            margin-top: 18px;
-            background: rgba(255, 255, 255, 0.92);
-            color: #2d6a4f;
-            font-weight: 700;
-            font-size: 1.05rem;
-            padding: 8px 20px;
-            border-radius: 30px;
-            box-shadow: 0 8px 20px rgba(45, 106, 79, 0.18);
-            backdrop-filter: blur(6px);
-            border: none;
-            animation: pulseHint 1.6s infinite ease-in-out;
-        }
+    /* Highlight Pulse when Buy is clicked */
+    .highlight-pulse {
+      animation: guidePulse 0.85s ease-in-out 2;
+    }
 
-        @keyframes pulseHint {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.06); opacity: 1; }
-        }
+    @keyframes guidePulse {
+      0%, 100% {
+        box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), 0 0 0 0 rgba(14, 165, 233, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 14px 32px rgba(2, 132, 199, 0.42), 0 0 0 10px rgba(14, 165, 233, 0);
+        transform: scale(1.04);
+      }
+    }
 
-        /* Step 4 Paper Letter Pop-in Animation & Soft Green Aesthetic Redesign */
-        .paper-letter-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 380px;
-            margin: 0 auto;
-            padding: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-        }
+    /* Burmese typing text */
+    .typing-text {
+      font-size: clamp(1.35rem, 4.2vw, 2.35rem);
+      line-height: 1.85;
+      font-weight: 600;
+      color: #0c4a6e;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.65);
+    }
 
-        .paper-letter-pop {
-            animation: popInLetter 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: #0284c7;
+      margin-left: 5px;
+      vertical-align: -0.18em;
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.45);
+      transition: opacity 0.15s ease;
+    }
 
-        @keyframes popInLetter {
-            0% {
-                opacity: 0;
-                transform: scale(0.3) rotate(-12deg);
-            }
-            70% {
-                transform: scale(1.04) rotate(-2deg);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) rotate(-2deg);
-            }
-        }
+    .cursor.blinking {
+      animation: cursorBlink 1.1s ease-in-out infinite;
+    }
 
-        .paper-sheet {
-            position: relative;
-            background: linear-gradient(135deg, rgba(240, 253, 244, 0.98), rgba(250, 255, 252, 0.98));
-            backdrop-filter: blur(12px);
-            background-image: 
-                radial-gradient(rgba(82, 183, 136, 0.15) 1.5px, transparent 0),
-                linear-gradient(to right, rgba(82, 183, 136, 0.04) 1px, transparent 1px);
-            background-size: 14px 14px, 100% 100%;
-            width: 100%;
-            padding: 38px 26px 30px 26px;
-            border-radius: 20px;
-            box-shadow: 
-                -10px 20px 40px rgba(45, 106, 79, 0.18),
-                0 4px 15px rgba(0, 0, 0, 0.03);
-            border: none;
-        }
+    @keyframes cursorBlink {
+      0%, 45% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
 
-        .paperclip {
-            position: absolute;
-            top: 14px;
-            right: 30px;
-            width: 18px;
-            height: 45px;
-            border: 3px solid #52b788;
-            border-radius: 12px;
-            z-index: 6;
-            transform: rotate(8deg);
-            box-shadow: 2px 3px 6px rgba(45, 106, 79, 0.2);
-            background: transparent;
-        }
-
-        .paperclip::after {
-            content: '';
-            position: absolute;
-            top: 5px;
-            left: 2px;
-            width: 8px;
-            height: 28px;
-            border: 2px solid #2d6a4f;
-            border-radius: 8px;
-        }
-
-        .letter-content {
-            font-family: 'Pyidaungsu', sans-serif;
-            color: #334155;
-            line-height: 1.85;
-            font-size: 0.98rem;
-            text-align: left;
-        }
-
-        .letter-title {
-            text-align: center;
-            font-size: 1.4rem;
-            color: #2d6a4f;
-            font-weight: 700;
-            margin-bottom: 16px;
-            border-bottom: 2px dashed #74c69d;
-            padding-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
-
-        .letter-signature {
-            text-align: right;
-            margin-top: 20px;
-            font-weight: 700;
-            color: #2d6a4f;
-            font-size: 1.05rem;
-        }
-    </style>
+    /* Advice Toast */
+    .advice-toast {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
 </head>
-<body>
+<body class="relative flex items-center justify-center w-full h-[100dvh] px-4 sm:px-6 cursor-pointer">
 
-    <div class="card-container">
-        
-        <!-- STEP 1 -->
-        <div class="interactive-card step active" id="step-1">
-            <img class="gif-box" src="https://media.tenor.com/NbfYAAyKtmkAAAAi/bubu-dudu-sad.gif" alt="Cute Gif 1">
-            <h2><b>ပြန်လာပေးပါလား မမ</b></h2>
-            <div class="btn-group">
-                <button class="btn-yes" onclick="playClickSound('yes'); nextStep(2)">Yes</button>
-                <div class="btn-no-wrapper" id="btn-no-1-wrapper">
-                    <button class="btn-no" id="btn-no-1" onclick="playClickSound('no'); handleNo1()">No</button>
-                </div>
-            </div>
+  <!-- Sky Blue Grid & Liquid Orbs -->
+  <div class="sky-grid" aria-hidden="true"></div>
+  <div class="liquid-orb orb-1" aria-hidden="true"></div>
+  <div class="liquid-orb orb-2" aria-hidden="true"></div>
+  <div class="liquid-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Main Liquid Glass Card -->
+  <main class="relative z-10 w-full max-w-xl">
+    <div class="liquid-glass-card rounded-3xl px-5 py-7 sm:px-8 sm:py-9 text-center">
+      <div class="relative z-10 flex flex-col items-center gap-6">
+
+        <!-- Typing Headline -->
+        <p class="typing-text" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
+          <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
+        </p>
+
+        <!-- Primary Purchase Links: Website & Telegram -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+          <a
+            id="btn-website"
+            href="https://epost.cards/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-web w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Website ကဝယ်မယ်</span>
+          </a>
+
+          <a
+            id="btn-telegram"
+            href="https://t.me/epostcardmm?text=Epostcard%20Link%20%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%9D%E1%80%9A%E1%80%BA%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%9C%E1%80%AD%E1%80%AF%E1%80%B7%E1%80%95%E1%80%AB"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-tg w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66a1.5 1.5 0 0 0-1.64-.26L3.1 11.4a1.25 1.25 0 0 0 .08 2.34l4.38 1.46 1.7 5.26a1.1 1.1 0 0 0 1.84.42l2.58-2.5 4.44 3.28a1.4 1.4 0 0 0 2.2-.84l2.9-14.4a1.5 1.5 0 0 0-.28-1.76ZM9.7 14.5l7.95-5.16-6.28 6.45-.42 3.1-1.25-4.39Z"/>
+            </svg>
+            <span>Telegram ကဝယ်မယ်</span>
+          </a>
         </div>
 
-        <!-- STEP 2 -->
-        <div class="interactive-card step" id="step-2">
-            <img class="gif-box" src="https://media.tenor.com/lSgJHaor3IAAAAAi/bubu-onetwo.gif" alt="Cute Gif 2">
-            <h2><b>တစ်ခါလောက်ပဲ အခွင့်ရေးထပ်ပေးပါနော်</b></h2>
-            <div class="btn-group" id="btn-container-2">
-                <button class="btn-yes" onclick="playClickSound('yes'); nextStep(3)">ပေးပါမယ်</button>
-                <div class="btn-no-wrapper" id="btn-no-2-wrapper" onmouseover="moveNoButton(event)" onclick="moveNoButton(event)" ontouchstart="moveNoButton(event)">
-                    <button class="btn-no" id="btn-no-2">မပေးဘူး</button>
-                </div>
-            </div>
+        <!-- Subtle Divider -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-sky-500/30 to-transparent" aria-hidden="true"></div>
+
+        <!-- Bottom Choice Buttons: Buy & Free -->
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+          <button
+            id="btn-buy"
+            type="button"
+            class="glass-btn btn-buy flex-1 min-w-[130px]"
+          >
+            <span>ဝယ်မယ်</span>
+          </button>
+
+          <div id="free-placeholder" class="flex-1 min-w-[130px] flex justify-center">
+            <button
+              id="btn-free"
+              type="button"
+              class="glass-btn btn-free w-full"
+            >
+              <span>Free ယူမယ်</span>
+            </button>
+          </div>
         </div>
 
-        <!-- STEP 3 -->
-        <div class="interactive-card step" id="step-3">
-            <img class="gif-box" src="https://media.tenor.com/VfTJk4K1NWkAAAAi/mimibubu.gif" alt="Cute Gif 3">
-            <h2><b>အရမ်းလွမ်းနေပြီ ပြန်လာခေါ်မှာကိုစောင့်နေခဲ့တာ</b></h2>
-            <div class="btn-group">
-                <button class="btn-yes" id="btn-yes-3" onclick="playClickSound('yes'); nextStep('falling')">ယုံတယ်</button>
-                <div class="btn-no-wrapper" id="btn-no-3-wrapper">
-                    <button class="btn-no" id="btn-no-3" onclick="playClickSound('no'); handleNo3()">မယုံဘူး</button>
-                </div>
-            </div>
+        <!-- Advice Banner (shown when clicking ဝယ်မယ်) -->
+        <div
+          id="advice-box"
+          role="status"
+          aria-live="polite"
+          class="advice-toast hidden rounded-2xl px-4 py-3 text-sm sm:text-base font-medium text-sky-900 w-full leading-relaxed"
+        >
+          အပေါ်က <strong>Website ကဝယ်မယ်</strong> (သို့) <strong>Telegram ကဝယ်မယ်</strong> ခလုတ်လေးကို နှိပ်ပြီး ဝယ်ယူနိုင်ပါတယ်နော် ✨
         </div>
 
-        <!-- STEP 3.5: FALLING GIF STEP -->
-        <div class="step" id="step-falling" style="width: 100%;">
-            <div class="falling-envelope-container" onclick="playClickSound('yes'); openLetter()">
-                <!-- Frame-less Transparent Envelope GIF -->
-                <img class="no-frame-gif" src="https://i.ibb.co/nNhNXXYF/7657658787.png" alt="Falling Envelope GIF">
-                <div class="tap-hint-badge">✉️ ePostcard For You ✨</div>
-            </div>
-        </div>
-
-        <!-- STEP 4 (Love Letter Paper Card) -->
-        <div class="step" id="step-4" style="width: 100%;">
-            <div class="paper-letter-wrapper paper-letter-pop"> 
-                <div class="paper-sheet">
-                    <div class="paperclip"></div>
-
-                    <div class="letter-content">
-                        <div class="letter-title">မမ ရေ</div>
-                        <p>မမကလွဲရင် တခြားဘယ်သူ့ကိုမှချစ်လို့မရတော့လို့ပါ
-                        
-                        <div class="letter-signature">
-                            I Love U So Much..❤️
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+      </div>
     </div>
+  </main>
 
-    <script>
-        // Web Audio API သုံး၍ Button နှိပ်လျှင် အသံထွက်စေသော Function
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playClickSound(type = 'yes') {
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            
-            if (type === 'yes') {
-                // Happy Pop Sound
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
-                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12); // A5
-                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
-                osc.start(audioCtx.currentTime);
-                osc.stop(audioCtx.currentTime + 0.12);
-            } else {
-                // Soft Bounce/Move Sound for No button
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
-                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-                osc.start(audioCtx.currentTime);
-                osc.stop(audioCtx.currentTime + 0.1);
-            }
+  <script>
+    (function () {
+      const sentence = "ဘာတွေမျှော်လင့်နေတာလဲ";
+      const outputEl = document.getElementById("typed-output");
+      const cursorEl = document.getElementById("cursor");
+
+      const btnWebsite = document.getElementById("btn-website");
+      const btnTelegram = document.getElementById("btn-telegram");
+      const btnBuy = document.getElementById("btn-buy");
+      const btnFree = document.getElementById("btn-free");
+      const freePlaceholder = document.getElementById("free-placeholder");
+      const adviceBox = document.getElementById("advice-box");
+
+      let typingTimer = null;
+      let startDelayTimer = null;
+      let adviceTimer = null;
+      let isFreeDetached = false;
+
+      function getGraphemeClusters(text) {
+        try {
+          if (typeof Intl !== "undefined" && Intl.Segmenter) {
+            const segmenter = new Intl.Segmenter("my", { granularity: "grapheme" });
+            return Array.from(segmenter.segment(text), (item) => item.segment);
+          }
+        } catch (error) {
+          console.warn("Intl.Segmenter unavailable, using Unicode regex fallback.", error);
+        }
+        const myanmarClusterRegex = /[\u1000-\u102A\u103F\u104E](?:[\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D]|\u1039[\u1000-\u102A\u103F])*|./gu;
+        return text.match(myanmarClusterRegex) || Array.from(text);
+      }
+
+      const clusters = getGraphemeClusters(sentence);
+
+      function startTypingAnimation() {
+        if (typingTimer) clearTimeout(typingTimer);
+        if (startDelayTimer) clearTimeout(startDelayTimer);
+
+        outputEl.textContent = "";
+        cursorEl.classList.remove("blinking");
+        cursorEl.style.opacity = "1";
+
+        let index = 0;
+
+        function typeNextCluster() {
+          if (index < clusters.length) {
+            outputEl.textContent += clusters[index];
+            index++;
+            const naturalDelay = Math.floor(Math.random() * 36) + 130;
+            typingTimer = setTimeout(typeNextCluster, naturalDelay);
+          } else {
+            cursorEl.classList.add("blinking");
+          }
         }
 
-        const warnings = [
-            "မငြင်းပါနဲ့တော့",
-            "ပိစိလေးတောင်မချစ်ဘူးလား",
-            "ပြန်ချစ်လိုက်ပါတော့",
-            "ပြန််ချစ်ပါတော့"
-        ];
+        startDelayTimer = setTimeout(typeNextCluster, 350);
+      }
 
-        function getRandomWarning() {
-            return warnings[Math.floor(Math.random() * warnings.length)];
+      function moveFreeButtonAcrossScreen() {
+        const rect = btnFree.getBoundingClientRect();
+        const btnWidth = rect.width || 140;
+        const btnHeight = rect.height || 48;
+
+        if (!isFreeDetached) {
+          // Lock placeholder width/height so layout stays balanced
+          freePlaceholder.style.width = btnWidth + "px";
+          freePlaceholder.style.height = btnHeight + "px";
+          freePlaceholder.style.flex = "0 0 auto";
+
+          // Move button to body so fixed positioning is relative to the full viewport
+          btnFree.style.width = btnWidth + "px";
+          btnFree.style.left = rect.left + "px";
+          btnFree.style.top = rect.top + "px";
+          document.body.appendChild(btnFree);
+          btnFree.classList.add("is-running");
+          isFreeDetached = true;
+          // Force reflow before animating to the new coordinates
+          void btnFree.offsetWidth;
         }
 
-        // Formspree သို့ Data ပို့ပေးမည့် API Function
-        function sendToFormspree(userResponse, stepName) {
-            fetch("https://formspree.io/f/myejkyrp", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    Step: stepName,
-                    Answer: userResponse,
-                    Timestamp: new Date().toLocaleString()
-                })
-            }).catch(error => console.log("Error sending data to Formspree:", error));
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+        const maxY = Math.max(margin, window.innerHeight - btnHeight - margin);
+
+        let nextX = margin + Math.random() * (maxX - margin);
+        let nextY = margin + Math.random() * (maxY - margin);
+
+        // Ensure it jumps a noticeable distance away from its current spot
+        const currentX = parseFloat(btnFree.style.left) || rect.left;
+        const currentY = parseFloat(btnFree.style.top) || rect.top;
+        for (let i = 0; i < 6; i++) {
+          const dist = Math.hypot(nextX - currentX, nextY - currentY);
+          if (dist > Math.min(window.innerWidth, window.innerHeight) * 0.28) break;
+          nextX = margin + Math.random() * (maxX - margin);
+          nextY = margin + Math.random() * (maxY - margin);
         }
 
-        // Display Popup above the wrapper element
-        let popupTimer;
-        function showPopupWarning(wrapperId) {
-            const wrapper = document.getElementById(wrapperId);
-            if (!wrapper) return;
-            
-            const oldPopup = wrapper.querySelector('.popup-warning');
-            if (oldPopup) oldPopup.remove();
+        btnFree.style.left = Math.round(nextX) + "px";
+        btnFree.style.top = Math.round(nextY) + "px";
+      }
 
-            const popup = document.createElement('div');
-            popup.className = 'popup-warning';
-            popup.innerText = getRandomWarning();
-            wrapper.appendChild(popup);
+      function showPurchaseAdvice() {
+        adviceBox.classList.remove("hidden");
+        btnWebsite.classList.remove("highlight-pulse");
+        btnTelegram.classList.remove("highlight-pulse");
+        void btnWebsite.offsetWidth;
+        btnWebsite.classList.add("highlight-pulse");
+        btnTelegram.classList.add("highlight-pulse");
 
-            clearTimeout(popupTimer);
-            popupTimer = setTimeout(() => {
-                popup.remove();
-            }, 1200);
-        }
+        if (adviceTimer) clearTimeout(adviceTimer);
+        adviceTimer = setTimeout(() => {
+          btnWebsite.classList.remove("highlight-pulse");
+          btnTelegram.classList.remove("highlight-pulse");
+        }, 1800);
+      }
 
-        // Step 1: Show Popup Warning then transform No to Yes
-        function handleNo1() {
-            showPopupWarning('btn-no-1-wrapper');
-            const noBtn = document.getElementById('btn-no-1');
-            noBtn.innerText = 'Yes';
-            noBtn.className = 'btn-yes';
-            noBtn.onclick = function() {
-                playClickSound('yes');
-                nextStep(2);
-            };
-        }
+      // Prevent button/link clicks from restarting typing animation
+      [btnWebsite, btnTelegram, btnBuy, btnFree].forEach((el) => {
+        el.addEventListener("click", (e) => e.stopPropagation());
+      });
 
-        // Navigate between Steps & Send Formspree Notifications
-        function nextStep(stepTarget) {
-            document.querySelectorAll('.step').forEach(step => {
-                step.classList.remove('active');
-            });
-            
-            let targetElement = document.getElementById(`step-${stepTarget}`);
-            if (targetElement) {
-                targetElement.classList.add('active');
-            }
+      btnBuy.addEventListener("click", showPurchaseAdvice);
+      btnFree.addEventListener("click", moveFreeButtonAcrossScreen);
 
-            // Step တိုင်းတွင် အဖြေအား Formspree လင့်ခ်မှတစ်ဆင့် Gmail သို့ လှမ်းပို့ပေးခြင်း
-            if (stepTarget === 2) {
-                sendToFormspree("Yes", "Step 1");
-            } else if (stepTarget === 3) {
-                sendToFormspree("Yes", "Step 2 ");
-            } else if (stepTarget === 'falling') {
-                sendToFormspree("Yes", "Step 3 ");
-            }
+      // Keep running button inside viewport on resize
+      window.addEventListener("resize", () => {
+        if (!isFreeDetached) return;
+        const rect = btnFree.getBoundingClientRect();
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+        const clampedX = Math.min(Math.max(margin, rect.left), maxX);
+        const clampedY = Math.min(Math.max(margin, rect.top), maxY);
+        btnFree.style.left = Math.round(clampedX) + "px";
+        btnFree.style.top = Math.round(clampedY) + "px";
+      });
 
-            // Step 2 မဟုတ်တော့ပါက ပြေးနေသည့် No ခလုတ်အား ဖျောက်ပေးပါမည်
-            if (stepTarget !== 2) {
-                const no2Wrapper = document.getElementById('btn-no-2-wrapper');
-                if (no2Wrapper) {
-                    no2Wrapper.style.display = 'none';
-                }
-            }
-        }
-
-        // Step 3.5 -> Step 4 Transition (Opens Letter with Pop-in animation)
-        function openLetter() {
-            sendToFormspree("Opened Letter", "Step 4 (စာလွှာဖွင့်ကြည့်လိုက်သည်)");
-            nextStep(4);
-        }
-
-        // Step 2: Escape FULL SCREEN Strictly within Viewport
-        let isMoving = false;
-        function moveNoButton(e) {
-            if (e && e.type === 'touchstart') {
-                e.preventDefault();
-            }
-
-            playClickSound('no');
-            showPopupWarning('btn-no-2-wrapper');
-            
-            if (isMoving) return;
-            isMoving = true;
-
-            const wrapper = document.getElementById('btn-no-2-wrapper');
-            
-            // Parent CSS Context Bug ကို ကျော်လွှားရန် Root Body အောက်သို့ ရွှေ့ခြင်း
-            if (!wrapper.classList.contains('escaped')) {
-                document.body.appendChild(wrapper);
-                wrapper.classList.add('escaped');
-            }
-
-            const rect = wrapper.getBoundingClientRect();
-
-            // Screen ဘေးပတ်လည် 20px အကွာအဝေး အတိအကျ စည်းသတ်ခြင်း
-            const padding = 20;
-            const maxX = Math.max(padding, window.innerWidth - rect.width - padding);
-            const maxY = Math.max(padding, window.innerHeight - rect.height - padding);
-
-            const randomX = Math.min(Math.max(padding, Math.floor(Math.random() * maxX)), maxX);
-            const randomY = Math.min(Math.max(padding, Math.floor(Math.random() * maxY)), maxY);
-
-            wrapper.style.left = `${randomX}px`;
-            wrapper.style.top = `${randomY}px`;
-
-            setTimeout(() => { isMoving = false; }, 150);
-        }
-
-        // Step 3: Shrink No, Enlarge Yes + Show Popup Window
-        let yesScale = 1;
-        let noScale = 1;
-
-        function handleNo3() {
-            showPopupWarning('btn-no-3-wrapper');
-            
-            const yesBtn = document.getElementById('btn-yes-3');
-            const noBtn = document.getElementById('btn-no-3');
-
-            yesScale += 0.35;
-            noScale -= 0.2;
-
-            yesBtn.style.transform = `scale(${yesScale})`;
-
-            if (noScale <= 0.1) {
-                noBtn.style.display = 'none';
-            } else {
-                noBtn.style.transform = `scale(${noScale})`;
-            }
-        }
-    </script>
+      window.addEventListener("load", startTypingAnimation);
+      document.body.addEventListener("click", startTypingAnimation);
+    })();
+  </script>
 </body>
 </html>
