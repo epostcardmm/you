@@ -1,955 +1,514 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crush Purple Grid Edition</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <style>
-        :root {
-            --purple-deep: #1e0b36;
-            --purple-mid: #4c1d95;
-            --purple-vivid: #7c3aed;
-            --purple-soft: #a78bfa;
-            --purple-pale: #ede9fe;
-            --pink-accent: #ec4899;
-            --text-main: #2e1065;
-            --text-muted: #6b21a8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epostcard MM — ဘာတွေမျှော်လင့်နေတာလဲ</title>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
-            letter-spacing: 0px;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-        body {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            background: radial-gradient(circle at 20% 20%, #3b0764 0%, #1e0b36 55%, #0f051d 100%);
-            overflow: hidden;
-        }
+  <!-- Google Fonts: Noto Sans Myanmar & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        /* Tilted / Diagonal Purple Grid Background */
-        .tilted-grid-bg {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 220vmax;
-            height: 220vmax;
-            transform: translate(-50%, -50%) rotate(-14deg);
-            background-image:
-                linear-gradient(to right, rgba(167, 139, 250, 0.16) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(167, 139, 250, 0.16) 1px, transparent 1px),
-                linear-gradient(to right, rgba(236, 72, 153, 0.08) 2px, transparent 2px),
-                linear-gradient(to bottom, rgba(236, 72, 153, 0.08) 2px, transparent 2px);
-            background-size: 36px 36px, 36px 36px, 144px 144px, 144px 144px;
-            z-index: 0;
-            pointer-events: none;
-            animation: gridDrift 28s linear infinite;
-        }
+  <style>
+    :root {
+      --sky-top: #e0f2fe;
+      --sky-mid: #bae6fd;
+      --sky-bottom: #7dd3fc;
+      --ink-primary: #0c4a6e;
+      --ink-secondary: #0369a1;
+      --glass-bg: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 20px 50px rgba(14, 116, 144, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
 
-        @keyframes gridDrift {
-            0% { background-position: 0 0, 0 0, 0 0, 0 0; }
-            100% { background-position: 144px 144px, 144px 144px, 144px 144px, 144px 144px; }
-        }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+      font-family: 'Noto Sans Myanmar', 'Inter', 'Padauk', 'Pyidaungsu', sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .glow-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(70px);
-            opacity: 0.45;
-            z-index: 0;
-            pointer-events: none;
-        }
-        .glow-orb-1 {
-            width: 320px;
-            height: 320px;
-            background: #9333ea;
-            top: -80px;
-            left: -60px;
-        }
-        .glow-orb-2 {
-            width: 340px;
-            height: 340px;
-            background: #db2777;
-            bottom: -90px;
-            right: -70px;
-        }
+    /* Sky Blue Grid Overlay */
+    .sky-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.16) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+    }
 
-        .bg-heart {
-            position: fixed;
-            color: rgba(216, 180, 254, 0.45);
-            font-size: 20px;
-            animation: floatUp 6s linear infinite;
-            bottom: -30px;
-            z-index: 1;
-            pointer-events: none;
-            text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
-        }
+    /* Floating Liquid Orbs */
+    .liquid-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(42px);
+      opacity: 0.75;
+      animation: floatOrb 10s ease-in-out infinite;
+    }
 
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(-12deg) scale(0.9); opacity: 0.9; }
-            100% { transform: translateY(-108vh) rotate(340deg) scale(1.15); opacity: 0; }
-        }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(56, 189, 248, 0.45) 65%, transparent 100%);
+    }
 
-        /* Tilted Layered Card Wrapper */
-        .card-stage {
-            position: relative;
-            width: 100%;
-            max-width: 410px;
-            z-index: 10;
-        }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.5) 0%, rgba(125, 211, 252, 0.35) 65%, transparent 100%);
+      animation-delay: -4s;
+    }
 
-        .card-tilt-back {
-            position: absolute;
-            inset: 0;
-            border-radius: 26px;
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.55), rgba(236, 72, 153, 0.45));
-            border: 1.5px solid rgba(233, 213, 255, 0.45);
-            transform: rotate(-3.5deg) translate(-4px, 4px);
-            z-index: -1;
-            box-shadow: 0 18px 40px rgba(88, 28, 135, 0.45);
-            transition: transform 0.35s ease;
-        }
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(56, 189, 248, 0.25) 70%, transparent 100%);
+      animation: breathe 8s ease-in-out infinite;
+    }
 
-        .card-container {
-            position: relative;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.94);
-            border: 2px solid rgba(196, 181, 253, 0.85);
-            border-radius: 24px;
-            box-shadow: 0 20px 45px rgba(15, 5, 29, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.2);
-            padding: 28px 24px;
-            text-align: center;
-            transform: rotate(1deg);
-            transition: transform 0.35s ease;
-        }
+    @keyframes floatOrb {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(22px, -18px) scale(1.08);
+      }
+    }
 
-        .top-meta-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
+    @keyframes breathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.95;
+      }
+    }
 
-        .step-indicator {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--purple-vivid);
-            background: var(--purple-pale);
-            padding: 5px 12px;
-            border-radius: 999px;
-            transform: rotate(-1.5deg);
-        }
+    /* Liquid Glass Container */
+    .liquid-glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+    }
 
-        .no-counter-badge {
-            font-size: 12px;
-            font-weight: 700;
-            color: #9d174d;
-            background: #fce7f3;
-            border: 1px solid #fbcfe8;
-            padding: 5px 10px;
-            border-radius: 999px;
-            transform: rotate(1.5deg);
-        }
+    .liquid-glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.25) 100%);
+      pointer-events: none;
+    }
 
-        .progress-container {
-            width: 100%;
-            background-color: #ede9fe;
-            border-radius: 10px;
-            margin: 12px 0 18px;
-            overflow: hidden;
-            height: 9px;
-            border: 1px solid #ddd6fe;
-        }
+    /* Liquid Glass Buttons */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
+    }
 
-        .progress-bar {
-            width: 20%;
-            height: 100%;
-            background: linear-gradient(90deg, #7c3aed, #c026d3, #ec4899);
-            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            border-radius: 10px;
-        }
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
 
-        h2 {
-            color: var(--text-main);
-            font-size: 20px;
-            font-weight: 700;
-            line-height: 1.5;
-            min-height: 58px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .glass-btn:hover::after {
+      left: 130%;
+    }
 
-        .gif-container {
-            width: 154px;
-            height: 154px;
-            margin: 16px auto 20px;
-        }
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
 
-        .gif-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
+    .btn-web {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88) 0%, rgba(2, 132, 199, 0.92) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
 
-        .btn-group {
-            position: relative;
-            min-height: 76px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
+    .btn-web:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
 
-        button {
-            padding: 12px 26px;
-            font-weight: 700;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-            font-size: 15px;
-        }
+    .btn-tg {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.9) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
 
-        .primary-btn {
-            background: linear-gradient(135deg, #7c3aed, #9333ea);
-            color: #ffffff;
-            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
-        }
+    .btn-tg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(14, 165, 233, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
 
-        .primary-btn:hover {
-            box-shadow: 0 10px 24px rgba(124, 58, 237, 0.5);
-        }
+    .btn-buy {
+      background: rgba(255, 255, 255, 0.62);
+      color: #0c4a6e;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
 
-        .secondary-btn {
-            background: #f3e8ff;
-            color: #5b21b6;
-            border: 1.5px solid #d8b4fe;
-        }
+    .btn-buy:hover {
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateY(-2px);
+    }
 
-        .fullscreen-active {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            z-index: 9999 !important;
-            border-radius: 0 !important;
-            font-size: 30px !important;
-            transform: none !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-        }
+    .btn-free {
+      background: rgba(224, 242, 254, 0.55);
+      color: #0369a1;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
 
-        #sendingStatus {
-            display: none;
-            font-size: 13px;
-            color: var(--purple-vivid);
-            margin-top: 12px;
-            font-weight: 600;
-        }
+    .btn-free:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
 
-        .step-toast {
-            margin-top: 12px;
-            min-height: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #7c3aed;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
+    .btn-free.is-running {
+      position: fixed;
+      z-index: 50;
+      margin: 0;
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
 
-        .step-toast.visible {
-            opacity: 1;
-        }
+    /* Highlight Pulse when Buy is clicked */
+    .highlight-pulse {
+      animation: guidePulse 0.85s ease-in-out 2;
+    }
 
-        /* Summary Screen */
-        #captureArea {
-            background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 100%);
-            border-radius: 18px;
-            padding: 18px 16px;
-            border: 1.5px solid #ddd6fe;
-        }
+    @keyframes guidePulse {
+      0%, 100% {
+        box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), 0 0 0 0 rgba(14, 165, 233, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 14px 32px rgba(2, 132, 199, 0.42), 0 0 0 10px rgba(14, 165, 233, 0);
+        transform: scale(1.04);
+      }
+    }
 
-        #captureArea h3 {
-            color: var(--text-main);
-            font-size: 20px;
-            margin-bottom: 6px;
-        }
+    /* Burmese typing text */
+    .typing-text {
+      font-size: clamp(1.35rem, 4.2vw, 2.35rem);
+      line-height: 1.85;
+      font-weight: 600;
+      color: #0c4a6e;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.65);
+    }
 
-        .summary-subtitle {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-            font-weight: 600;
-        }
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: #0284c7;
+      margin-left: 5px;
+      vertical-align: -0.18em;
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.45);
+      transition: opacity 0.15s ease;
+    }
 
-        .result-item {
-            font-size: 13.5px;
-            margin: 10px 0;
-            border-bottom: 1px dashed #d8b4fe;
-            padding-bottom: 8px;
-            text-align: left;
-            color: var(--text-main);
-        }
+    .cursor.blinking {
+      animation: cursorBlink 1.1s ease-in-out infinite;
+    }
 
-        .result-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
+    @keyframes cursorBlink {
+      0%, 45% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
 
-        .result-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .result-answer {
-            color: #7c3aed;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .result-nocount {
-            display: inline-block;
-            margin-top: 4px;
-            font-size: 11.5px;
-            color: #9d174d;
-            background: #fce7f3;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-weight: 600;
-        }
-
-        .total-no-box {
-            margin-top: 12px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            background: #ede9fe;
-            color: #4c1d95;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .final-msg-box {
-            margin-top: 16px;
-        }
-
-        .final-msg-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #faf5ff;
-            border: 1.5px solid #d8b4fe;
-            border-radius: 999px;
-            padding: 4px 4px 4px 14px;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .final-msg-row:focus-within {
-            border-color: #7c3aed;
-            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
-            background: #ffffff;
-        }
-
-        .final-msg-input {
-            flex: 1;
-            min-width: 0;
-            height: 36px;
-            border: none;
-            background: transparent;
-            color: var(--text-main);
-            font-size: 14px;
-            outline: none;
-        }
-
-        .final-send-btn {
-            padding: 9px 18px;
-            font-size: 14px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .final-msg-status {
-            margin-top: 10px;
-            min-height: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #7c3aed;
-            text-align: center;
-        }
-
-        @media (max-width: 480px) {
-            .card-container {
-                padding: 22px 18px;
-            }
-            h2 {
-                font-size: 18px;
-            }
-        }
-    </style>
+    /* Advice Toast */
+    .advice-toast {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
 </head>
-<body>
+<body class="relative flex items-center justify-center w-full h-[100dvh] px-4 sm:px-6 cursor-pointer">
 
-    <div class="tilted-grid-bg"></div>
-    <div class="glow-orb glow-orb-1"></div>
-    <div class="glow-orb glow-orb-2"></div>
+  <!-- Sky Blue Grid & Liquid Orbs -->
+  <div class="sky-grid" aria-hidden="true"></div>
+  <div class="liquid-orb orb-1" aria-hidden="true"></div>
+  <div class="liquid-orb orb-2" aria-hidden="true"></div>
+  <div class="liquid-orb orb-3" aria-hidden="true"></div>
 
-    <audio id="bgMusic" loop playsinline preload="auto">
-        <source src="" type="audio/mp4">
-    </audio>
+  <!-- Main Liquid Glass Card -->
+  <main class="relative z-10 w-full max-w-xl">
+    <div class="liquid-glass-card rounded-3xl px-5 py-7 sm:px-8 sm:py-9 text-center">
+      <div class="relative z-10 flex flex-col items-center gap-6">
 
-    <div id="heartsContainer"></div>
+        <!-- Typing Headline -->
+        <p class="typing-text" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
+          <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
+        </p>
 
-    <div class="card-stage">
-        <div class="card-tilt-back"></div>
+        <!-- Primary Purchase Links: Website & Telegram -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+          <a
+            id="btn-website"
+            href="https://epost.cards/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-web w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Website ကဝယ်မယ်</span>
+          </a>
 
-        <div class="card-container" id="mainCard">
-            <div class="top-meta-row">
-                <div class="step-indicator" id="stepText"></div>
-            </div>
-            <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
-            <h2 id="questionText"></h2>
-            <div class="gif-container">
-                <img id="statusGif" src="" alt="Reaction GIF">
-            </div>
-            <div class="btn-group" id="btnGroup">
-                <button id="yesBtn" class="primary-btn" type="button"></button>
-                <button id="noBtn" class="secondary-btn" type="button"></button>
-            </div>
-            <div id="sendingStatus">အဖြေများပို့ပေးနေပါသည်... 💌</div>
-            <div id="stepToast" class="step-toast"></div>
+          <a
+            id="btn-telegram"
+            href="https://t.me/epostcardmm?text=Epostcard%20Link%20%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%9D%E1%80%9A%E1%80%BA%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%9C%E1%80%AD%E1%80%AF%E1%80%B7%E1%80%95%E1%80%AB"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-tg w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66a1.5 1.5 0 0 0-1.64-.26L3.1 11.4a1.25 1.25 0 0 0 .08 2.34l4.38 1.46 1.7 5.26a1.1 1.1 0 0 0 1.84.42l2.58-2.5 4.44 3.28a1.4 1.4 0 0 0 2.2-.84l2.9-14.4a1.5 1.5 0 0 0-.28-1.76ZM9.7 14.5l7.95-5.16-6.28 6.45-.42 3.1-1.25-4.39Z"/>
+            </svg>
+            <span>Telegram ကဝယ်မယ်</span>
+          </a>
         </div>
 
-        <div class="card-container" id="successScreen" style="display: none;">
-            <div id="captureArea">
-                <h3>💜 Our Love Agreement</h3>
-                <div id="summaryList"></div>
-            </div>
-            <div class="final-msg-box">
-                <div class="final-msg-row">
-                    <input id="finalMessageInput" class="final-msg-input" type="text" placeholder="ချစ်လား ချစ်လားဖြေခဲ့ဦး 💌">
-                    <button id="sendFinalMsgBtn" class="primary-btn final-send-btn" type="button">Send</button>
-                </div>
-                <div id="finalMsgStatus" class="final-msg-status"></div>
-            </div>
+        <!-- Subtle Divider -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-sky-500/30 to-transparent" aria-hidden="true"></div>
+
+        <!-- Bottom Choice Buttons: Buy & Free -->
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+          <button
+            id="btn-buy"
+            type="button"
+            class="glass-btn btn-buy flex-1 min-w-[130px]"
+          >
+            <span>ဝယ်မယ်</span>
+          </button>
+
+          <div id="free-placeholder" class="flex-1 min-w-[130px] flex justify-center">
+            <button
+              id="btn-free"
+              type="button"
+              class="glass-btn btn-free w-full"
+            >
+              <span>Free ယူမယ်</span>
+            </button>
+          </div>
         </div>
+
+        <!-- Advice Banner (shown when clicking ဝယ်မယ်) -->
+        <div
+          id="advice-box"
+          role="status"
+          aria-live="polite"
+          class="advice-toast hidden rounded-2xl px-4 py-3 text-sm sm:text-base font-medium text-sky-900 w-full leading-relaxed"
+        >
+          အပေါ်က <strong>Website ကဝယ်မယ်</strong> (သို့) <strong>Telegram ကဝယ်မယ်</strong> ခလုတ်လေးကို နှိပ်ပြီး ဝယ်ယူနိုင်ပါတယ်နော် ✨
+        </div>
+
+      </div>
     </div>
+  </main>
 
-    <script>
-        const FORMSPREE_URL = "";
-        const audio = document.getElementById("bgMusic");
-        const yesBtn = document.getElementById("yesBtn");
-        const noBtn = document.getElementById("noBtn");
-        const btnGroup = document.getElementById("btnGroup");
-        const stepToast = document.getElementById("stepToast");
+  <script>
+    (function () {
+      const sentence = "ဘာတွေမျှော်လင့်နေတာလဲ";
+      const outputEl = document.getElementById("typed-output");
+      const cursorEl = document.getElementById("cursor");
 
-        const steps = [
-            { question: "ဟိတ် နှစ်မကုန်ခင်လေးပြန်ချစ်ပါလား", yes: "Yes", no: "Nope", gif: "https://media.tenor.com/NeAiZhhN4kkAAAAi/beam-love.gif", type: "shrink" },
-            { question: "အများရီးချစ်ပေးမှာပါ ယုံလိုက်နော်", yes: "ယုံတယ်", no: "ယုံပါဘူး", gif: "https://media.tenor.com/mkbnOl-U_n0AAAAi/bubu-kisses-dudu-bubu-dudu.gif", type: "run" },
-            { question: "တွဲကြည့်ရအောင်လေနော်နော်", yes: "တွဲမယ်", no: "မတွဲဘူး", gif: "https://media.tenor.com/xxtopNzO7jsAAAAi/bubu-dudu.gif", type: "fade" },
-            { question: "ပြန်ချစ်လိုက်ပါတော့ မငြင်းနဲ့တော့ ", yes: "Yess", no: "ငြင်းတယ်", gif: "https://media.tenor.com/xuh4IZkXNiEAAAAi/andhariki-namaskar.gif", type: "fullscreen" },
-            { question: "အဲ့ဆို ချစ်လားရည်းစားလေး", yes: "ချစ်တယ်", no: "မချစ်ဘူး", gif: "https://media.tenor.com/Kyu4f_2c38MAAAAi/bubu-dudu-love.gif", type: "magnet" }
-        ];
+      const btnWebsite = document.getElementById("btn-website");
+      const btnTelegram = document.getElementById("btn-telegram");
+      const btnBuy = document.getElementById("btn-buy");
+      const btnFree = document.getElementById("btn-free");
+      const freePlaceholder = document.getElementById("free-placeholder");
+      const adviceBox = document.getElementById("advice-box");
 
-        let currentStep = 0;
-        let yesScale = 1;
-        let noScale = 1;
-        let currentNoClicks = 0;
-        let lastDodgeTime = 0;
-        let isAdvancing = false;
-        let userAnswers = [];
+      let typingTimer = null;
+      let startDelayTimer = null;
+      let adviceTimer = null;
+      let isFreeDetached = false;
 
-        let audioCtx = null;
-        let bgMusicStarted = false;
-        let bgMusicTimer = null;
+      function getGraphemeClusters(text) {
+        try {
+          if (typeof Intl !== "undefined" && Intl.Segmenter) {
+            const segmenter = new Intl.Segmenter("my", { granularity: "grapheme" });
+            return Array.from(segmenter.segment(text), (item) => item.segment);
+          }
+        } catch (error) {
+          console.warn("Intl.Segmenter unavailable, using Unicode regex fallback.", error);
+        }
+        const myanmarClusterRegex = /[\u1000-\u102A\u103F\u104E](?:[\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D]|\u1039[\u1000-\u102A\u103F])*|./gu;
+        return text.match(myanmarClusterRegex) || Array.from(text);
+      }
 
-        function playSoftNote(freq, startTime, duration, volume = 0.045) {
-            if (!audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const subOsc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            const filter = audioCtx.createBiquadFilter();
+      const clusters = getGraphemeClusters(sentence);
 
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, startTime);
+      function startTypingAnimation() {
+        if (typingTimer) clearTimeout(typingTimer);
+        if (startDelayTimer) clearTimeout(startDelayTimer);
 
-            subOsc.type = "triangle";
-            subOsc.frequency.setValueAtTime(freq * 2, startTime);
+        outputEl.textContent = "";
+        cursorEl.classList.remove("blinking");
+        cursorEl.style.opacity = "1";
 
-            filter.type = "lowpass";
-            filter.frequency.setValueAtTime(1400, startTime);
+        let index = 0;
 
-            gain.gain.setValueAtTime(0.0001, startTime);
-            gain.gain.linearRampToValueAtTime(volume, startTime + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-            const subGain = audioCtx.createGain();
-            subGain.gain.setValueAtTime(0.18, startTime);
-
-            osc.connect(filter);
-            subOsc.connect(subGain);
-            subGain.connect(filter);
-            filter.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(startTime);
-            subOsc.start(startTime);
-            osc.stop(startTime + duration + 0.05);
-            subOsc.stop(startTime + duration + 0.05);
+        function typeNextCluster() {
+          if (index < clusters.length) {
+            outputEl.textContent += clusters[index];
+            index++;
+            const naturalDelay = Math.floor(Math.random() * 36) + 130;
+            typingTimer = setTimeout(typeNextCluster, naturalDelay);
+          } else {
+            cursorEl.classList.add("blinking");
+          }
         }
 
-        function startRomanticBgLoop() {
-            if (bgMusicStarted) return;
-            bgMusicStarted = true;
+        startDelayTimer = setTimeout(typeNextCluster, 350);
+      }
 
-            try {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return;
-                audioCtx = new Ctx();
-                if (audioCtx.state === "suspended") {
-                    audioCtx.resume().catch(() => {});
-                }
+      function moveFreeButtonAcrossScreen() {
+        const rect = btnFree.getBoundingClientRect();
+        const btnWidth = rect.width || 140;
+        const btnHeight = rect.height || 48;
 
-                // Soft romantic chord + melody loop (Fmaj7 -> G6 -> Em7 -> Am7)
-                const pattern = [
-                    { notes: [174.61, 261.63, 329.63, 440.00], melody: 523.25 },
-                    { notes: [196.00, 293.66, 329.63, 493.88], melody: 587.33 },
-                    { notes: [164.81, 246.94, 329.63, 392.00], melody: 493.88 },
-                    { notes: [220.00, 261.63, 329.63, 392.00], melody: 440.00 }
-                ];
+        if (!isFreeDetached) {
+          // Lock placeholder width/height so layout stays balanced
+          freePlaceholder.style.width = btnWidth + "px";
+          freePlaceholder.style.height = btnHeight + "px";
+          freePlaceholder.style.flex = "0 0 auto";
 
-                let step = 0;
-                const scheduleBar = () => {
-                    if (!audioCtx) return;
-                    if (audioCtx.state === "suspended") {
-                        audioCtx.resume().catch(() => {});
-                    }
-                    const now = audioCtx.currentTime + 0.05;
-                    const bar = pattern[step % pattern.length];
-
-                    bar.notes.forEach((f, idx) => {
-                        playSoftNote(f, now + idx * 0.12, 1.9, 0.028);
-                    });
-                    playSoftNote(bar.melody, now + 0.45, 1.35, 0.036);
-                    playSoftNote(bar.melody * 1.122, now + 1.15, 0.9, 0.024);
-
-                    step++;
-                };
-
-                scheduleBar();
-                bgMusicTimer = setInterval(scheduleBar, 2200);
-            } catch (e) {}
+          // Move button to body so fixed positioning is relative to the full viewport
+          btnFree.style.width = btnWidth + "px";
+          btnFree.style.left = rect.left + "px";
+          btnFree.style.top = rect.top + "px";
+          document.body.appendChild(btnFree);
+          btnFree.classList.add("is-running");
+          isFreeDetached = true;
+          // Force reflow before animating to the new coordinates
+          void btnFree.offsetWidth;
         }
 
-        function ensureAudioCtx() {
-            try {
-                if (!audioCtx) {
-                    const Ctx = window.AudioContext || window.webkitAudioContext;
-                    if (!Ctx) return null;
-                    audioCtx = new Ctx();
-                }
-                if (audioCtx.state === "suspended") {
-                    audioCtx.resume().catch(() => {});
-                }
-                return audioCtx;
-            } catch (e) {
-                return null;
-            }
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+        const maxY = Math.max(margin, window.innerHeight - btnHeight - margin);
+
+        let nextX = margin + Math.random() * (maxX - margin);
+        let nextY = margin + Math.random() * (maxY - margin);
+
+        // Ensure it jumps a noticeable distance away from its current spot
+        const currentX = parseFloat(btnFree.style.left) || rect.left;
+        const currentY = parseFloat(btnFree.style.top) || rect.top;
+        for (let i = 0; i < 6; i++) {
+          const dist = Math.hypot(nextX - currentX, nextY - currentY);
+          if (dist > Math.min(window.innerWidth, window.innerHeight) * 0.28) break;
+          nextX = margin + Math.random() * (maxX - margin);
+          nextY = margin + Math.random() * (maxY - margin);
         }
 
-        function playButtonSound(kind = "yes") {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            const now = ctx.currentTime;
+        btnFree.style.left = Math.round(nextX) + "px";
+        btnFree.style.top = Math.round(nextY) + "px";
+      }
 
-            if (kind === "yes") {
-                // Sweet upward chime
-                [523.25, 659.25, 783.99].forEach((freq, i) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(freq, now + i * 0.045);
-                    gain.gain.setValueAtTime(0.001, now + i * 0.045);
-                    gain.gain.linearRampToValueAtTime(0.08, now + i * 0.045 + 0.015);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.18);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + i * 0.045);
-                    osc.stop(now + i * 0.045 + 0.2);
-                });
-            } else {
-                // Playful soft boop for No
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = "triangle";
-                osc.frequency.setValueAtTime(320, now);
-                osc.frequency.exponentialRampToValueAtTime(190, now + 0.12);
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(0.075, now + 0.01);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.15);
-            }
-        }
+      function showPurchaseAdvice() {
+        adviceBox.classList.remove("hidden");
+        btnWebsite.classList.remove("highlight-pulse");
+        btnTelegram.classList.remove("highlight-pulse");
+        void btnWebsite.offsetWidth;
+        btnWebsite.classList.add("highlight-pulse");
+        btnTelegram.classList.add("highlight-pulse");
 
-        function playAudioSafely() {
-            const sourceEl = audio ? audio.querySelector("source") : null;
-            const hasCustomSrc = sourceEl && sourceEl.getAttribute("src") && sourceEl.getAttribute("src").trim() !== "";
-            if (hasCustomSrc) {
-                if (audio.paused) {
-                    audio.loop = true;
-                    audio.play().catch(() => {});
-                }
-            } else {
-                startRomanticBgLoop();
-            }
-        }
+        if (adviceTimer) clearTimeout(adviceTimer);
+        adviceTimer = setTimeout(() => {
+          btnWebsite.classList.remove("highlight-pulse");
+          btnTelegram.classList.remove("highlight-pulse");
+        }, 1800);
+      }
 
-        document.addEventListener("pointerdown", playAudioSafely, { once: true });
+      // Prevent button/link clicks from restarting typing animation
+      [btnWebsite, btnTelegram, btnBuy, btnFree].forEach((el) => {
+        el.addEventListener("click", (e) => e.stopPropagation());
+      });
 
-        function getMyanmarTime() {
-            const now = new Date();
-            try {
-                const formatted = new Intl.DateTimeFormat("en-GB", {
-                    timeZone: "Asia/Yangon",
-                    year: "numeric",
-                    month: "short",
-                    day: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: true
-                }).format(now);
-                return `${formatted} (Myanmar Time, UTC+6:30)`;
-            } catch (e) {
-                const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
-                const mmDate = new Date(utcMs + (6.5 * 60 * 60 * 1000));
-                const pad = n => String(n).padStart(2, "0");
-                let h = mmDate.getHours();
-                const ampm = h >= 12 ? "PM" : "AM";
-                h = h % 12 || 12;
-                return `${mmDate.getFullYear()}-${pad(mmDate.getMonth() + 1)}-${pad(mmDate.getDate())} ${pad(h)}:${pad(mmDate.getMinutes())}:${pad(mmDate.getSeconds())} ${ampm} (Myanmar Time, UTC+6:30)`;
-            }
-        }
+      btnBuy.addEventListener("click", showPurchaseAdvice);
+      btnFree.addEventListener("click", moveFreeButtonAcrossScreen);
 
-        function showToast(msg) {
-            stepToast.innerText = msg;
-            stepToast.classList.add("visible");
-            setTimeout(() => {
-                stepToast.classList.remove("visible");
-            }, 2200);
-        }
+      // Keep running button inside viewport on resize
+      window.addEventListener("resize", () => {
+        if (!isFreeDetached) return;
+        const rect = btnFree.getBoundingClientRect();
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+        const clampedX = Math.min(Math.max(margin, rect.left), maxX);
+        const clampedY = Math.min(Math.max(margin, rect.top), maxY);
+        btnFree.style.left = Math.round(clampedX) + "px";
+        btnFree.style.top = Math.round(clampedY) + "px";
+      });
 
-        function restoreButtonsToGroup() {
-            if (yesBtn.parentElement !== btnGroup) {
-                btnGroup.insertBefore(yesBtn, noBtn);
-            }
-            if (noBtn.parentElement !== btnGroup) {
-                btnGroup.appendChild(noBtn);
-            }
-            yesBtn.classList.remove("fullscreen-active");
-            noBtn.style.position = "static";
-            noBtn.style.left = "auto";
-            noBtn.style.top = "auto";
-            noBtn.style.zIndex = "auto";
-            noBtn.style.pointerEvents = "auto";
-        }
-
-        function sendStepAnswerToGmail(stepIndex, stepData, answerText, noClicksForStep) {
-            const mmTime = getMyanmarTime();
-            const payload = {
-                _subject: `💜 Step ${stepIndex + 1}/${steps.length} အဖြေ: ${stepData.question}`,
-                "အဆင့်": `Step ${stepIndex + 1} of ${steps.length}`,
-                "မေးခွန်း": stepData.question,
-                "Yes အဖြေ": answerText,
-                "No နှိပ်ခဲ့သည့်အကြိမ်": `${noClicksForStep} ကြိမ် (Yes မနှိပ်ခင် No ကို ${noClicksForStep} ကြိမ်နှိပ်ခဲ့သည်)`,
-                "ပို့သည့်အချိန် (Myanmar Time)": mmTime
-            };
-
-            if (window.parent && window.parent !== window) {
-                try {
-                    window.parent.postMessage({
-                        type: "CRUSH_ANSWER",
-                        allowMultiple: true,
-                        stepKey: `step_${stepIndex + 1}`,
-                        step: stepIndex + 1,
-                        totalSteps: steps.length,
-                        question: stepData.question,
-                        answer: `${answerText} (No နှိပ်သည့်အကြိမ်: ${noClicksForStep} ကြိမ်) [${mmTime}]`,
-                        noClicks: noClicksForStep,
-                        sentAt: mmTime
-                    }, "*");
-                } catch (e) {}
-            }
-
-            if (FORMSPREE_URL && FORMSPREE_URL.trim() !== "") {
-                return fetch(FORMSPREE_URL, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify(payload)
-                }).catch(error => {
-                    console.error("Error sending step answer:", error);
-                });
-            }
-
-            return Promise.resolve();
-        }
-
-        function handleInteraction(isYes) {
-            if (isAdvancing) return;
-            isAdvancing = true;
-            playAudioSafely();
-            nextStep(isYes);
-        }
-
-        function nextStep(isYes) {
-            const stepIndex = currentStep;
-            const stepData = steps[stepIndex];
-            const answerText = isYes ? stepData.yes : stepData.no;
-            const noClicksForStep = currentNoClicks;
-
-            restoreButtonsToGroup();
-
-            userAnswers.push({
-                q: stepData.question,
-                a: answerText,
-                noClicks: noClicksForStep
-            });
-
-            const sendPromise = sendStepAnswerToGmail(stepIndex, stepData, answerText, noClicksForStep);
-
-            currentStep++;
-            if (currentStep < steps.length) {
-                showToast(`Step ${stepIndex + 1} အဖြေ ပို့ပြီးပါပြီ 💌`);
-                updateCard();
-                isAdvancing = false;
-            } else {
-                btnGroup.style.display = "none";
-                document.getElementById("sendingStatus").style.display = "block";
-                sendPromise.finally(() => {
-                    showResult();
-                    isAdvancing = false;
-                });
-            }
-        }
-
-        function handleNoClick() {
-            const step = steps[currentStep];
-            currentNoClicks++;
-
-            if (step.type === "shrink") {
-                yesScale += 0.3;
-                yesBtn.style.transform = `scale(${yesScale})`;
-                noScale = Math.max(0.35, noScale - 0.18);
-                noBtn.style.transform = `scale(${noScale})`;
-            } else if (step.type === "fade") {
-                noBtn.style.opacity = "0";
-                noBtn.style.pointerEvents = "none";
-            } else if (step.type === "fullscreen") {
-                if (yesBtn.parentElement !== document.body) {
-                    document.body.appendChild(yesBtn);
-                }
-                yesBtn.classList.add("fullscreen-active");
-            } else if (step.type === "magnet") {
-                noBtn.style.opacity = "0";
-                noBtn.style.pointerEvents = "none";
-                yesBtn.style.transform = "scale(1.45)";
-                setTimeout(() => handleInteraction(true), 300);
-            }
-        }
-
-        function dodgeButton(e) {
-            if (e) e.preventDefault();
-            const now = Date.now();
-            if (now - lastDodgeTime < 150) return;
-            lastDodgeTime = now;
-
-            playButtonSound("no");
-            currentNoClicks++;
-
-            if (noBtn.parentElement !== document.body) {
-                document.body.appendChild(noBtn);
-            }
-            noBtn.style.position = "fixed";
-            noBtn.style.zIndex = "1000";
-
-            const padding = 20;
-            const maxX = Math.max(padding, window.innerWidth - noBtn.offsetWidth - padding);
-            const maxY = Math.max(padding, window.innerHeight - noBtn.offsetHeight - padding);
-
-            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
-
-            noBtn.style.left = `${randomX}px`;
-            noBtn.style.top = `${randomY}px`;
-        }
-
-        yesBtn.addEventListener("click", () => {
-            playButtonSound("yes");
-            handleInteraction(true);
-        });
-
-        noBtn.addEventListener("click", (e) => {
-            playAudioSafely();
-            if (steps[currentStep].type === "run") {
-                dodgeButton(e);
-            } else {
-                playButtonSound("no");
-                handleNoClick();
-            }
-        });
-
-        function updateCard() {
-            const s = steps[currentStep];
-            currentNoClicks = 0;
-            yesScale = 1;
-            noScale = 1;
-
-            document.getElementById("questionText").innerText = s.question;
-            yesBtn.innerText = s.yes;
-            noBtn.innerText = s.no;
-            document.getElementById("statusGif").src = s.gif;
-            document.getElementById("progressBar").style.width = ((currentStep + 1) / steps.length) * 100 + "%";
-            document.getElementById("stepText").innerText = `Step ${currentStep + 1} of ${steps.length}`;
-
-            yesBtn.style.transform = "scale(1)";
-            noBtn.style.transform = "scale(1)";
-            noBtn.style.opacity = "1";
-            noBtn.style.pointerEvents = "auto";
-            restoreButtonsToGroup();
-
-            noBtn.onmouseover = null;
-            noBtn.ontouchstart = null;
-
-            if (s.type === "run") {
-                noBtn.onmouseover = dodgeButton;
-                noBtn.ontouchstart = dodgeButton;
-            }
-        }
-
-        function showResult() {
-            document.getElementById("mainCard").style.display = "none";
-            document.getElementById("successScreen").style.display = "block";
-            document.getElementById("summaryList").innerHTML = userAnswers.map((item, i) => `
-                <div class="result-item">
-                    <div class="result-top">
-                        <span>${i + 1}. ${item.q}</span>
-                        <span class="result-answer">${item.a}</span>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        document.getElementById("sendFinalMsgBtn").addEventListener("click", () => {
-            const inputEl = document.getElementById("finalMessageInput");
-            const statusEl = document.getElementById("finalMsgStatus");
-            const sendBtn = document.getElementById("sendFinalMsgBtn");
-            const msgText = inputEl.value.trim();
-
-            if (!msgText) {
-                playButtonSound("no");
-                statusEl.style.color = "#be185d";
-                statusEl.innerText = "";
-                inputEl.focus();
-                return;
-            }
-
-            playButtonSound("yes");
-            sendBtn.disabled = true;
-            sendBtn.innerText = "ပို့နေပါသည်... 💌";
-            statusEl.style.color = "#7c3aed";
-            statusEl.innerText = "";
-
-            const mmTime = getMyanmarTime();
-            const payload = {
-                _subject: "💜 Our Love Agreement — နောက်ဆုံးပေးပို့စာ",
-                "ပေးပို့သည့်စာ": msgText,
-                "ပို့သည့်အချိန် (Myanmar Time)": mmTime
-            };
-
-            if (window.parent && window.parent !== window) {
-                try {
-                    window.parent.postMessage({
-                        type: "CRUSH_ANSWER",
-                        allowMultiple: true,
-                        stepKey: "final_message",
-                        question: "နောက်ဆုံးပေးပို့စာ",
-                        answer: `${msgText} [${mmTime}]`,
-                        sentAt: mmTime
-                    }, "*");
-                } catch (e) {}
-            }
-
-            const done = () => {
-                sendBtn.disabled = false;
-                sendBtn.innerText = "Sent ✓";
-                statusEl.style.color = "#7c3aed";
-                statusEl.innerText = "သင့်စာကို  ပို့ပြီးပါပြီ 💌";
-                inputEl.value = "";
-            };
-
-            if (FORMSPREE_URL && FORMSPREE_URL.trim() !== "") {
-                fetch(FORMSPREE_URL, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify(payload)
-                })
-                .then(done)
-                .catch(() => {
-                    sendBtn.disabled = false;
-                    sendBtn.innerText = "Send";
-                    statusEl.style.color = "#be185d";
-                    statusEl.innerText = "ပို့ရာတွင် အခက်အခဲရှိနေပါသည်၊ ထပ်မံကြိုးစားကြည့်ပါ";
-                });
-            } else {
-                done();
-            }
-        });
-
-        document.getElementById("finalMessageInput").addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                document.getElementById("sendFinalMsgBtn").click();
-            }
-        });
-
-        updateCard();
-
-        setInterval(() => {
-            const h = document.createElement("div");
-            h.className = "bg-heart";
-            h.innerHTML = Math.random() > 0.4 ? "💜" : "✨";
-            h.style.left = Math.random() * 100 + "vw";
-            document.getElementById("heartsContainer").appendChild(h);
-            setTimeout(() => h.remove(), 6000);
-        }, 750);
-    </script>
+      window.addEventListener("load", startTypingAnimation);
+      document.body.addEventListener("click", startTypingAnimation);
+    })();
+  </script>
 </body>
 </html>
