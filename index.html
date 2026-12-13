@@ -1,457 +1,514 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Be My Valentine ❤️ | E-Postcard</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Canvas Confetti CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Padauk:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epostcard MM — ဘာတွေမျှော်လင့်နေတာလဲ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Google Fonts: Noto Sans Myanmar & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    body {
-      font-family: 'Padauk', 'Outfit', sans-serif;
-      overflow-x: hidden;
+    :root {
+      --sky-top: #e0f2fe;
+      --sky-mid: #bae6fd;
+      --sky-bottom: #7dd3fc;
+      --ink-primary: #0c4a6e;
+      --ink-secondary: #0369a1;
+      --glass-bg: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 20px 50px rgba(14, 116, 144, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.85);
     }
 
-    .handwriting {
-      font-family: 'Dancing Script', 'Padauk', cursive;
-    }
-
-    /* Soft Romantic Pastel Gradient Background */
-    .soft-romantic-bg {
-      background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb, #fbc2eb, #a6c1ee);
-      background-size: 400% 400%;
-      animation: softGradient 12s ease infinite;
-    }
-
-    @keyframes softGradient {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Floating glowing elements */
-    .bg-hearts {
-      position: fixed;
-      top: 0;
-      left: 0;
+    html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .heart-particle {
-      position: absolute;
-      bottom: -10vh;
-      animation: floatUp linear infinite;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+      font-family: 'Noto Sans Myanmar', 'Inter', 'Padauk', 'Pyidaungsu', sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       user-select: none;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+      -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.7);
-        opacity: 0.9;
+    /* Sky Blue Grid Overlay */
+    .sky-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.16) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 100%);
+    }
+
+    /* Floating Liquid Orbs */
+    .liquid-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(42px);
+      opacity: 0.75;
+      animation: floatOrb 10s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(56, 189, 248, 0.45) 65%, transparent 100%);
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.5) 0%, rgba(125, 211, 252, 0.35) 65%, transparent 100%);
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(56, 189, 248, 0.25) 70%, transparent 100%);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
       }
       50% {
-        opacity: 1;
-        filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
-      }
-      100% {
-        transform: translateY(-115vh) rotate(360deg) scale(1.3);
-        opacity: 0;
+        transform: translate(22px, -18px) scale(1.08);
       }
     }
 
-    /* Envelope Float Down Animation */
-    .animate-float-down {
-      animation: floatDownFromTop 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-
-    @keyframes floatDownFromTop {
-      0% {
-        top: -220px;
-        transform: translateX(-50%) rotate(-15deg);
-        opacity: 0;
+    @keyframes breathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.65;
       }
-      40% {
-        transform: translateX(-45%) rotate(12deg);
-        opacity: 1;
-      }
-      70% {
-        transform: translateX(-52%) rotate(-6deg);
-      }
-      100% {
-        top: 35%;
-        transform: translateX(-50%) rotate(0deg);
-        opacity: 1;
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.95;
       }
     }
 
-    /* Gentle Floating Animation */
-    .animate-bounce-gentle {
-      animation: bounceGentle 1.4s infinite alternate ease-in-out;
+    /* Liquid Glass Container */
+    .liquid-glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
     }
 
-    @keyframes bounceGentle {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-10px) scale(1.05); }
+    .liquid-glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.25) 100%);
+      pointer-events: none;
     }
 
-    /* Paper Texture for Letter Modal */
-    .paper-texture {
-      background: #ffffff;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    /* Liquid Glass Buttons */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      overflow: hidden;
     }
 
-    /* Pulse Glow for Buttons */
-    .glow-btn-yes {
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-    .glow-btn-yes:hover {
-      box-shadow: 0 0 35px rgba(255, 255, 255, 1), 0 6px 20px rgba(0, 0, 0, 0.25);
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
     }
 
-    /* Light Glow for Black Text Readability */
-    .text-glow-dark {
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+    .glass-btn:hover::after {
+      left: 130%;
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-web {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88) 0%, rgba(2, 132, 199, 0.92) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-web:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-tg {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.9) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-tg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(14, 165, 233, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-buy {
+      background: rgba(255, 255, 255, 0.62);
+      color: #0c4a6e;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-buy:hover {
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateY(-2px);
+    }
+
+    .btn-free {
+      background: rgba(224, 242, 254, 0.55);
+      color: #0369a1;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-free:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-free.is-running {
+      position: fixed;
+      z-index: 50;
+      margin: 0;
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Highlight Pulse when Buy is clicked */
+    .highlight-pulse {
+      animation: guidePulse 0.85s ease-in-out 2;
+    }
+
+    @keyframes guidePulse {
+      0%, 100% {
+        box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28), 0 0 0 0 rgba(14, 165, 233, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 14px 32px rgba(2, 132, 199, 0.42), 0 0 0 10px rgba(14, 165, 233, 0);
+        transform: scale(1.04);
+      }
+    }
+
+    /* Burmese typing text */
+    .typing-text {
+      font-size: clamp(1.35rem, 4.2vw, 2.35rem);
+      line-height: 1.85;
+      font-weight: 600;
+      color: #0c4a6e;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.65);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: #0284c7;
+      margin-left: 5px;
+      vertical-align: -0.18em;
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.45);
+      transition: opacity 0.15s ease;
+    }
+
+    .cursor.blinking {
+      animation: cursorBlink 1.1s ease-in-out infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 45% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+
+    /* Advice Toast */
+    .advice-toast {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
   </style>
 </head>
+<body class="relative flex items-center justify-center w-full h-[100dvh] px-4 sm:px-6 cursor-pointer">
 
-<body class="soft-romantic-bg min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
+  <!-- Sky Blue Grid & Liquid Orbs -->
+  <div class="sky-grid" aria-hidden="true"></div>
+  <div class="liquid-orb orb-1" aria-hidden="true"></div>
+  <div class="liquid-orb orb-2" aria-hidden="true"></div>
+  <div class="liquid-orb orb-3" aria-hidden="true"></div>
 
-  <!-- Background Hearts Particle Container -->
-  <div id="heartsContainer" class="bg-hearts"></div>
+  <!-- Main Liquid Glass Card -->
+  <main class="relative z-10 w-full max-w-xl">
+    <div class="liquid-glass-card rounded-3xl px-5 py-7 sm:px-8 sm:py-9 text-center">
+      <div class="relative z-10 flex flex-col items-center gap-6">
 
-  <!-- Decorative Floating Background Orbs -->
-  <div class="absolute top-10 left-10 w-36 h-36 bg-pink-200 rounded-full blur-3xl opacity-50 animate-pulse pointer-events-none"></div>
-  <div class="absolute bottom-10 right-10 w-44 h-44 bg-purple-200 rounded-full blur-3xl opacity-50 animate-pulse pointer-events-none"></div>
+        <!-- Typing Headline -->
+        <p class="typing-text" aria-label="ဘာတွေမျှော်လင့်နေတာလဲ">
+          <span id="typed-output"></span><span id="cursor" class="cursor" aria-hidden="true"></span>
+        </p>
 
-  <!-- Main Interactive Postcard Container -->
-  <main class="relative z-10 w-full max-w-sm sm:max-w-md p-4 sm:p-6 text-center my-auto">
+        <!-- Primary Purchase Links: Website & Telegram -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+          <a
+            id="btn-website"
+            href="https://epost.cards/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-web w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>Website ကဝယ်မယ်</span>
+          </a>
 
-    <div id="contentBox" class="flex flex-col items-center justify-center min-h-[350px]">
-      
-      <!-- GIF Display Container -->
-      <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
-        <img id="gifImage" 
-             src="https://media.tenor.com/6jbVz69zx6kAAAAi/poty.gif" 
-             alt="Love Proposal Cute GIF" 
-             class="w-full h-full object-cover">
+          <a
+            id="btn-telegram"
+            href="https://t.me/epostcardmm?text=Epostcard%20Link%20%E1%80%9C%E1%80%B1%E1%80%B8%E1%80%9D%E1%80%9A%E1%80%BA%E1%80%81%E1%80%BB%E1%80%84%E1%80%BA%E1%80%9C%E1%80%AD%E1%80%AF%E1%80%B7%E1%80%95%E1%80%AB"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-btn btn-tg w-full"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66a1.5 1.5 0 0 0-1.64-.26L3.1 11.4a1.25 1.25 0 0 0 .08 2.34l4.38 1.46 1.7 5.26a1.1 1.1 0 0 0 1.84.42l2.58-2.5 4.44 3.28a1.4 1.4 0 0 0 2.2-.84l2.9-14.4a1.5 1.5 0 0 0-.28-1.76ZM9.7 14.5l7.95-5.16-6.28 6.45-.42 3.1-1.25-4.39Z"/>
+            </svg>
+            <span>Telegram ကဝယ်မယ်</span>
+          </a>
+        </div>
+
+        <!-- Subtle Divider -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-sky-500/30 to-transparent" aria-hidden="true"></div>
+
+        <!-- Bottom Choice Buttons: Buy & Free -->
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+          <button
+            id="btn-buy"
+            type="button"
+            class="glass-btn btn-buy flex-1 min-w-[130px]"
+          >
+            <span>ဝယ်မယ်</span>
+          </button>
+
+          <div id="free-placeholder" class="flex-1 min-w-[130px] flex justify-center">
+            <button
+              id="btn-free"
+              type="button"
+              class="glass-btn btn-free w-full"
+            >
+              <span>Free ယူမယ်</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Advice Banner (shown when clicking ဝယ်မယ်) -->
+        <div
+          id="advice-box"
+          role="status"
+          aria-live="polite"
+          class="advice-toast hidden rounded-2xl px-4 py-3 text-sm sm:text-base font-medium text-sky-900 w-full leading-relaxed"
+        >
+          အပေါ်က <strong>Website ကဝယ်မယ်</strong> (သို့) <strong>Telegram ကဝယ်မယ်</strong> ခလုတ်လေးကို နှိပ်ပြီး ဝယ်ယူနိုင်ပါတယ်နော် ✨
+        </div>
+
       </div>
-
-      <!-- Myanmar Proposal Question Heading (Black Text) -->
-      <h1 id="questionText" class="text-2xl sm:text-3xl font-black text-slate-900 mb-6 leading-relaxed min-h-[3.5rem] flex items-center justify-center px-2 text-glow-dark">
-ပြန်ချစ်ကြရအောင်လေ နော် ❤️      </h1>
-
-      <!-- Interactive Buttons -->
-      <div id="buttonGroup" class="flex flex-wrap items-center justify-center gap-4 w-full">
-        <!-- Yes Button (Black Text) -->
-        <button id="yesBtn" onclick="handleYesClick()" 
-                class="glow-btn-yes bg-white text-slate-900 hover:bg-slate-50 font-black py-3.5 px-9 rounded-full transition-transform duration-300 text-lg sm:text-xl flex items-center gap-2 cursor-pointer shadow-xl">
-          <span>Yes</span> 💕
-        </button>
-
-        <!-- No Button (Black Text) -->
-        <button id="noBtn" onclick="handleNoClick()" 
-                class="bg-white/80 hover:bg-white text-slate-900 font-extrabold py-3.5 px-7 rounded-full shadow-lg border border-white/40 transform active:scale-95 transition-all duration-200 text-base sm:text-lg flex items-center gap-1.5 cursor-pointer">
-          <span>No</span> 🥺
-        </button>
-      </div>
-
-      <!-- Stage Dots Indicator -->
-      <div class="mt-6 flex gap-2 justify-center items-center" id="dotsContainer">
-        <span class="dot w-7 h-2.5 rounded-full bg-slate-900 shadow-lg"></span>
-        <span class="dot w-2.5 h-2.5 rounded-full bg-slate-900/40"></span>
-        <span class="dot w-2.5 h-2.5 rounded-full bg-slate-900/40"></span>
-        <span class="dot w-2.5 h-2.5 rounded-full bg-slate-900/40"></span>
-        <span class="dot w-2.5 h-2.5 rounded-full bg-slate-900/40"></span>
-      </div>
-
     </div>
   </main>
 
-  <!-- Floating Envelope Container (Appears after clicking Yes) -->
-  <div id="floatingPostcard" 
-       onclick="openApologyLetter()" 
-       class="fixed left-1/2 -translate-x-1/2 z-40 hidden cursor-pointer flex flex-col items-center group">
-    
-    <!-- Transparent Animated Envelope Graphic -->
-    <div class="relative w-44 h-44 sm:w-52 sm:h-52 filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.3)] transform group-hover:scale-105 transition-transform duration-300">
-      <img src="https://i.ibb.co/gZVPsCmG/pngwing-com.png" 
-           alt="Floating Envelope" 
-           class="w-full h-full object-contain">
-    </div>
-
-    <!-- Animated Tap Badge -->
-    <div class="bg-white text-slate-900 text-sm font-black px-6 py-2.5 rounded-full shadow-2xl -mt-4 animate-bounce-gentle border border-rose-200 flex items-center gap-2">
-      <i class="fa-solid fa-envelope-open-text text-sm text-rose-600"></i> Click to Open Letter ✨
-    </div>
-  </div>
-
-  <!-- Love Letter Modal Overlay -->
-  <div id="letterModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
-    
-    <!-- Paper Letter Container -->
-    <div id="paperLetter" class="paper-texture rounded-3xl w-full max-w-sm sm:max-w-md p-6 sm:p-7 relative transform scale-90 transition-transform duration-300">
-      
-      <!-- Close Modal Button -->
-      <button onclick="closeApologyLetter()" class="absolute top-4 right-4 text-slate-500 hover:text-rose-600 text-xl font-bold w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 flex items-center justify-center transition-colors shadow-sm">
-        &times;
-      </button>
-
-      <!-- Stamp Decor -->
-      <div class="absolute top-4 right-14 border-2 border-dashed border-rose-500 rounded-md px-2.5 py-1 text-xs text-rose-600 font-black transform rotate-6 bg-rose-50 shadow-sm flex items-center gap-1">
-        <span>💌 LOVE LETTER</span>
-      </div>
-
-      <!-- Letter Header -->
-      <div class="text-rose-600 font-black text-xl sm:text-2xl mb-4 border-b-2 border-rose-100 pb-3 flex items-center gap-2">
-        <span>To my special someone...</span> 🌸
-      </div>
-
-      <!-- Letter Body Content -->
-      <div class="text-slate-900 text-sm sm:text-base leading-relaxed space-y-3.5 my-4 font-bold">
-        <p class="first-letter:text-lg first-letter:font-black first-letter:text-rose-600">
-           
-        </p> ငါတို့ကြားမှာ အလွဲအမှားတွေရှိခဲ့ရင် တောင်းပန်ပါတယ်။
-        <p>
-          နားလည်မှုလွဲတာတွေ လျှော့ပြီး ထပ်မဝေးကြရအောင်နော်။
-        </p>
-      </div>
-
-      <!-- Footer & Signature -->
-      <div class="mt-5 pt-3 border-t border-rose-100 text-right">
-        <p class="text-slate-600 text-xs sm:text-sm font-bold">Forever & Always...</p>
-        <p class="text-rose-600 font-black text-lg sm:text-xl handwriting mt-1">
-          With all my love 💕
-        </p>
-      </div>
-
-      <!-- Bottom Close / Accept Button -->
-      <div class="mt-5 text-center">
-        <button onclick="handleFinalAcceptClick()" class="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-black px-7 py-3 rounded-full shadow-lg hover:shadow-rose-400/50 transition-all text-sm sm:text-base">
-          လက်ခံပါတယ် အမြဲတမ်းအတူရှိမယ် ❤️
-        </button>
-      </div>
-
-    </div>
-  </div>
-
   <script>
-    const FORMSPREE_URL = "https://formspree.io/f/mwlboolv";
+    (function () {
+      const sentence = "ဘာတွေမျှော်လင့်နေတာလဲ";
+      const outputEl = document.getElementById("typed-output");
+      const cursorEl = document.getElementById("cursor");
 
-    // 5 Proposal Questions and Matching Cute GIFs
-    const proposalData = [
-      {
-        question: "Please!!!",
-        gif: "https://media.tenor.com/RowKT44Zuf0AAAAi/ngoclan.gif"
-      },
-      {
-        question: "တကယ်ပဲ ငြင်းမှာလား... 🥺",
-        gif: "https://media.tenor.com/fvhG4Kl8Q_kAAAAi/sad.gif"
-      },
-      {
-        question: "စဉ်းစားပါဦး နော်နော်...🌸",
-        gif: "https://media.tenor.com/fIKMkwShzkUAAAAi/cry.gif"
-      },
-      {
-        question: "မရက်ဆက်ပါနဲ့တော့ ✨",
-        gif: "https://media.tenor.com/UQmC7hXqNzUAAAAi/sad-anxious.gif"
-      },
-      {
-        question: "Yes ပဲ နှိပ်လိုက်ပါတော့ 😤❤️",
-        gif: "https://media.tenor.com/mxFUB2neXSQAAAAi/rabbits.gif"
-      }
-    ];
+      const btnWebsite = document.getElementById("btn-website");
+      const btnTelegram = document.getElementById("btn-telegram");
+      const btnBuy = document.getElementById("btn-buy");
+      const btnFree = document.getElementById("btn-free");
+      const freePlaceholder = document.getElementById("free-placeholder");
+      const adviceBox = document.getElementById("advice-box");
 
-    let currentIndex = 0;
-    let yesScale = 1;
-    let noCount = 0;
+      let typingTimer = null;
+      let startDelayTimer = null;
+      let adviceTimer = null;
+      let isFreeDetached = false;
 
-    // Helper function to send email notification via Formspree
-    function sendFormspreeData(data) {
-      fetch(FORMSPREE_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(data)
-      }).catch(err => console.log("Formspree Send Error:", err));
-    }
-
-    // Background Floating Hearts Animation Generator
-    function createHearts() {
-      const heartsContainer = document.getElementById('heartsContainer');
-      const heartIcons = ['❤️', '💖', '🌸', '✨', '💕', '💗', '🧸', '🌺', '⭐'];
-
-      for (let i = 0; i < 10; i++) {
-        const heart = document.createElement('div');
-        heart.classList.add('heart-particle');
-        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-        heart.style.animationDelay = (Math.random() * 5) + 's';
-        heart.style.fontSize = (Math.random() * 1.5 + 1.2) + 'rem';
-        heartsContainer.appendChild(heart);
-      }
-    }
-
-    // Handle "No" Button Click - Makes Yes Button Grow Bigger Every Click
-    function handleNoClick() {
-      noCount++;
-      currentIndex = (currentIndex + 1) % proposalData.length;
-
-      const gifImage = document.getElementById('gifImage');
-      const questionText = document.getElementById('questionText');
-      const yesBtn = document.getElementById('yesBtn');
-
-      // Update image & question text
-      gifImage.src = proposalData[currentIndex].gif;
-      questionText.innerText = proposalData[currentIndex].question;
-
-      // Increase Yes Button Scale significantly on each click
-      yesScale += 0.25;
-      yesBtn.style.transform = `scale(${yesScale})`;
-
-      updateDots();
-    }
-
-    // Update Stage Dots Indicator
-    function updateDots() {
-      const dots = document.querySelectorAll('.dot');
-      dots.forEach((dot, idx) => {
-        if (idx === currentIndex) {
-          dot.className = 'dot w-7 h-2.5 rounded-full bg-slate-900 shadow-lg';
-        } else {
-          dot.className = 'dot w-2.5 h-2.5 rounded-full bg-slate-900/40';
+      function getGraphemeClusters(text) {
+        try {
+          if (typeof Intl !== "undefined" && Intl.Segmenter) {
+            const segmenter = new Intl.Segmenter("my", { granularity: "grapheme" });
+            return Array.from(segmenter.segment(text), (item) => item.segment);
+          }
+        } catch (error) {
+          console.warn("Intl.Segmenter unavailable, using Unicode regex fallback.", error);
         }
-      });
-    }
+        const myanmarClusterRegex = /[\u1000-\u102A\u103F\u104E](?:[\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D]|\u1039[\u1000-\u102A\u103F])*|./gu;
+        return text.match(myanmarClusterRegex) || Array.from(text);
+      }
 
-    // Handle "Yes" Button Click
-    function handleYesClick() {
-      // Send First Email: Yes Clicked + Total No Clicks Count
-      sendFormspreeData({
-        event: "Love Accepted (Yes Clicked)",
-        message: "Yes ခလုတ်ကို နှိပ်ပြီး ချစ်သူအဖြစ်ပြန်လက်ခံလိုက်ပါပြီ!",
-        totalNoClicks: noCount,
-        time: new Date().toLocaleString()
-      });
+      const clusters = getGraphemeClusters(sentence);
 
-      const contentBox = document.getElementById('contentBox');
+      function startTypingAnimation() {
+        if (typingTimer) clearTimeout(typingTimer);
+        if (startDelayTimer) clearTimeout(startDelayTimer);
 
-      // Dynamic Confetti Burst
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#ff4d6d', '#ff758f', '#ffb3c1', '#a855f7', '#3b82f6', '#fbbf24']
-      });
+        outputEl.textContent = "";
+        cursorEl.classList.remove("blinking");
+        cursorEl.style.opacity = "1";
 
-      // Secondary delay explosion
-      setTimeout(() => {
-        confetti({
-          particleCount: 50,
-          angle: 60,
-          spread: 50,
-          origin: { x: 0 }
-        });
-        confetti({
-          particleCount: 50,
-          angle: 120,
-          spread: 50,
-          origin: { x: 1 }
-        });
-      }, 250);
+        let index = 0;
 
-      // Celebration Card Content (Black Text)
-      contentBox.innerHTML = `
-        <div class="flex flex-col items-center">
-          <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
-            <img src="https://media.tenor.com/oq1xxckNMhQAAAAi/tonton-tontonsticker.gif" 
-                 alt="Happy Celebration GIF" 
-                 class="w-full h-full object-cover">
-          </div>
+        function typeNextCluster() {
+          if (index < clusters.length) {
+            outputEl.textContent += clusters[index];
+            index++;
+            const naturalDelay = Math.floor(Math.random() * 36) + 130;
+            typingTimer = setTimeout(typeNextCluster, naturalDelay);
+          } else {
+            cursorEl.classList.add("blinking");
+          }
+        }
 
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2 leading-snug text-glow-dark">
-            Yayyy! ချစ်သူတွေ ပြန်ဖြစ်သွားပြီနော်! 🥰💖
-          </h2>
+        startDelayTimer = setTimeout(typeNextCluster, 350);
+      }
 
-          <p class="text-base sm:text-lg text-slate-900 font-black mb-6 text-glow-dark">
-            ထပ်မဝေးပဲနေကြရအောင်နော် ✨
-          </p>
+      function moveFreeButtonAcrossScreen() {
+        const rect = btnFree.getBoundingClientRect();
+        const btnWidth = rect.width || 140;
+        const btnHeight = rect.height || 48;
 
-          <!-- Epostcard Trigger Button -->
-          <button onclick="triggerFloatingPostcard()" 
-                  class="bg-white text-slate-900 hover:bg-slate-50 font-black py-3.5 px-8 rounded-full shadow-2xl transform hover:-translate-y-0.5 transition-all duration-300 text-base sm:text-lg flex items-center gap-2 cursor-pointer animate-bounce">
-            <i class="fa-solid fa-paper-plane text-base text-rose-600"></i> Love Letter for you
-          </button>
-        </div>
-      `;
-    }
+        if (!isFreeDetached) {
+          // Lock placeholder width/height so layout stays balanced
+          freePlaceholder.style.width = btnWidth + "px";
+          freePlaceholder.style.height = btnHeight + "px";
+          freePlaceholder.style.flex = "0 0 auto";
 
-    // Trigger Envelope Float Down Sequence
-    function triggerFloatingPostcard() {
-      const floatingEnv = document.getElementById('floatingPostcard');
-      floatingEnv.classList.remove('hidden');
-      floatingEnv.classList.add('animate-float-down');
-    }
+          // Move button to body so fixed positioning is relative to the full viewport
+          btnFree.style.width = btnWidth + "px";
+          btnFree.style.left = rect.left + "px";
+          btnFree.style.top = rect.top + "px";
+          document.body.appendChild(btnFree);
+          btnFree.classList.add("is-running");
+          isFreeDetached = true;
+          // Force reflow before animating to the new coordinates
+          void btnFree.offsetWidth;
+        }
 
-    // Open Paper Modal Letter
-    function openApologyLetter() {
-      const modal = document.getElementById('letterModal');
-      const paper = document.getElementById('paperLetter');
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+        const maxY = Math.max(margin, window.innerHeight - btnHeight - margin);
 
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      paper.classList.remove('scale-90');
-      paper.classList.add('scale-100');
+        let nextX = margin + Math.random() * (maxX - margin);
+        let nextY = margin + Math.random() * (maxY - margin);
 
-      // Burst confetti when opening letter
-      confetti({
-        particleCount: 70,
-        spread: 70,
-        origin: { y: 0.5 },
-        colors: ['#ff4d6d', '#ffd166', '#06d6a0', '#118ab2']
-      });
-    }
+        // Ensure it jumps a noticeable distance away from its current spot
+        const currentX = parseFloat(btnFree.style.left) || rect.left;
+        const currentY = parseFloat(btnFree.style.top) || rect.top;
+        for (let i = 0; i < 6; i++) {
+          const dist = Math.hypot(nextX - currentX, nextY - currentY);
+          if (dist > Math.min(window.innerWidth, window.innerHeight) * 0.28) break;
+          nextX = margin + Math.random() * (maxX - margin);
+          nextY = margin + Math.random() * (maxY - margin);
+        }
 
-    // Close Paper Modal Letter
-    function closeApologyLetter() {
-      const modal = document.getElementById('letterModal');
-      const paper = document.getElementById('paperLetter');
+        btnFree.style.left = Math.round(nextX) + "px";
+        btnFree.style.top = Math.round(nextY) + "px";
+      }
 
-      paper.classList.remove('scale-100');
-      paper.classList.add('scale-90');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-    }
+      function showPurchaseAdvice() {
+        adviceBox.classList.remove("hidden");
+        btnWebsite.classList.remove("highlight-pulse");
+        btnTelegram.classList.remove("highlight-pulse");
+        void btnWebsite.offsetWidth;
+        btnWebsite.classList.add("highlight-pulse");
+        btnTelegram.classList.add("highlight-pulse");
 
-    // Handle Final Acceptance Button Click in Letter Modal
-    function handleFinalAcceptClick() {
-      // Send Second Email: Final Confirmation
-      sendFormspreeData({
-        event: "Final Acceptance Confirmed",
-        message: "'လက်ခံပါတယ် အမြဲတမ်းအတူရှိမယ်' ဆိုတဲ့ ခလုတ်ကို နှိပ်လိုက်ပါပြီ!",
-        time: new Date().toLocaleString()
+        if (adviceTimer) clearTimeout(adviceTimer);
+        adviceTimer = setTimeout(() => {
+          btnWebsite.classList.remove("highlight-pulse");
+          btnTelegram.classList.remove("highlight-pulse");
+        }, 1800);
+      }
+
+      // Prevent button/link clicks from restarting typing animation
+      [btnWebsite, btnTelegram, btnBuy, btnFree].forEach((el) => {
+        el.addEventListener("click", (e) => e.stopPropagation());
       });
 
-      closeApologyLetter();
-    }
+      btnBuy.addEventListener("click", showPurchaseAdvice);
+      btnFree.addEventListener("click", moveFreeButtonAcrossScreen);
 
-    // Initialize particle effects on page load
-    window.onload = function() {
-      createHearts();
-    };
+      // Keep running button inside viewport on resize
+      window.addEventListener("resize", () => {
+        if (!isFreeDetached) return;
+        const rect = btnFree.getBoundingClientRect();
+        const margin = 16;
+        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+        const clampedX = Math.min(Math.max(margin, rect.left), maxX);
+        const clampedY = Math.min(Math.max(margin, rect.top), maxY);
+        btnFree.style.left = Math.round(clampedX) + "px";
+        btnFree.style.top = Math.round(clampedY) + "px";
+      });
+
+      window.addEventListener("load", startTypingAnimation);
+      document.body.addEventListener("click", startTypingAnimation);
+    })();
   </script>
 </body>
 </html>
